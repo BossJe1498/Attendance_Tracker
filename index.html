@@ -81,7 +81,7 @@ td.act{text-align:right}
 .st::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
 .late{color:var(--warn);font-weight:600}
 .av{width:34px;height:34px;border-radius:50%;background:var(--panel2);border:1px solid var(--bd);display:grid;place-items:center;font-size:12px;font-weight:650;color:var(--mut);flex:none}
-.av.lg{width:54px;height:54px;font-size:18px;color:var(--pri)}
+.av.lg{width:46px;height:46px;font-size:16px;color:var(--pri)}
 .av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}
 .av.xl{width:72px;height:72px;font-size:24px}
 .av.tint{background:color-mix(in srgb,hsl(var(--h) 60% 55%) 22%,var(--panel2));color:hsl(var(--h) 80% var(--avL,74%));border-color:color-mix(in srgb,hsl(var(--h) 60% 55%) 40%,var(--bd))}
@@ -93,14 +93,18 @@ td.act{text-align:right}
 .clock{padding:26px 18px}
 .clock b{display:block;font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
 .clock div{color:var(--mut);margin-top:6px;font-size:14px}
-.who{display:flex;gap:16px;align-items:center;margin-bottom:20px}
-.who b{display:block;font-size:23px;letter-spacing:-.015em;line-height:1.2}
-.who div span{display:block;color:var(--mut);font-size:13.5px}
+.who{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.who b{display:block;font-size:19px;letter-spacing:-.015em;line-height:1.2}
+.who div span{display:block;color:var(--mut);font-size:12.5px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.fn{text-align:left;border:1px solid var(--bd);border-left:4px solid var(--c);background:var(--panel2);color:var(--tx);font-size:16px;font-weight:650;padding:22px 16px;border-radius:12px;cursor:pointer}
-.fn:hover:not(:disabled){background:color-mix(in srgb,var(--c) 15%,var(--panel2))}
-.fn:disabled{opacity:.25;cursor:not-allowed}
-.fn{display:flex;align-items:center;gap:12px}.fn svg{width:24px;height:24px;flex:none;color:var(--c)}
+.fn{--d:color-mix(in srgb,var(--c) 52%,#000);--l:color-mix(in srgb,var(--c) 72%,#fff);appearance:none;border:0;font:inherit;font-size:13.5px;font-weight:700;height:46px;padding:0 10px;border-radius:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.18);background:linear-gradient(180deg,var(--l),var(--c) 58%);box-shadow:0 5px 0 var(--d),0 8px 10px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .08s,box-shadow .08s,filter .15s}
+.fn svg{width:17px;height:17px;flex:none;color:currentColor}
+.fn:hover:not(:disabled){filter:brightness(1.07)}
+.fn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--d),0 2px 3px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3)}
+.fn:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
+.fn:disabled{cursor:not-allowed;color:var(--mut);text-shadow:none;background:var(--panel2);opacity:.6;transform:translateY(3px);box-shadow:0 2px 0 var(--bd),inset 0 1px 0 rgba(255,255,255,.08)}
+.grid{gap:9px;padding:10px 10px 13px;border-radius:14px;background:color-mix(in srgb,var(--bg) 55%,var(--panel));box-shadow:inset 0 2px 5px rgba(0,0,0,.22)}
+@media (prefers-reduced-motion:reduce){.fn{transition:none}}
 .qm button::before{display:none}.qm svg{width:18px;height:18px;flex:none;color:var(--c)}
 .ipc svg{width:18px;height:18px;color:var(--c);display:block}
 svg.i{width:1.15em;height:1.15em;flex:none;vertical-align:-.22em;margin-right:7px}
@@ -122,9 +126,11 @@ input[type=search]{padding-left:36px;background-color:var(--bg);background-image
 .dtop{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-bottom:16px}.dtop .card{margin:0}
 #dsum{display:flex;flex-direction:column;justify-content:space-between}
 .dateline{color:var(--mut);font-size:13px;margin-bottom:8px}
+.dclk{display:none}body.fr .dclk{display:inline-block;margin-left:14px;padding-left:14px;border-left:1px solid var(--bd);font-size:22px;font-weight:700;line-height:1;color:var(--tx);font-variant-numeric:tabular-nums;letter-spacing:-.01em;vertical-align:-.12em}body.fr .dateline{display:flex;align-items:center}
 .sumhd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px}
 .big{font-size:54px;font-weight:700;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
 .big small{font-size:18px;font-weight:500;color:var(--mut);letter-spacing:0;margin-left:10px}
+.accs{display:flex;gap:6px;margin:0 auto;padding:0 8px;flex-wrap:wrap;justify-content:center}.acc{min-width:104px;text-align:center;padding:6px 10px 7px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.acc b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}.acc span{display:block;font-size:12px;font-weight:600;color:var(--tx)}.acc i{display:block;height:4px;border-radius:3px;margin:5px 0 4px;background:color-mix(in srgb,var(--mut) 25%,transparent);position:relative;overflow:hidden}.acc i::after{content:'';position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--k);border-radius:3px}.acc em{display:block;font-style:normal;font-size:10.5px;color:var(--mut);white-space:nowrap}.rr .acc b{font-size:19px}.rr .acc{padding:4px 8px 5px}@media (max-width:900px){.sumhd{flex-wrap:wrap}.accs{order:3;flex-basis:100%;margin-top:6px}.acc{flex:1}}
 .lt{text-align:right}.lt b{display:block;font-size:30px;line-height:1.1;color:var(--warn);font-variant-numeric:tabular-nums}.lt span{font-size:12.5px;color:var(--mut)}
 .bar{display:flex;gap:3px;height:14px;border-radius:99px;overflow:hidden;background:var(--panel2)}
 .bar i{display:block;background:var(--c);min-width:6px;transition:flex-grow .4s}
@@ -182,7 +188,7 @@ input[type=search]{padding-left:36px;background-color:var(--bg);background-image
  .pr{height:100%;min-height:0}
  .pl{height:100%;overflow:auto;min-height:0}
  .clock{padding:16px 18px}.clock b{font-size:clamp(34px,5vh,46px)}
- .fn{padding:clamp(12px,2.6vh,22px) 14px}
+ .fn{height:clamp(38px,6vh,46px)}
  .who{margin-bottom:14px}
  .pl .card{padding:14px}
  .rr{height:100%;min-height:0}
@@ -214,7 +220,154 @@ input[type=search]{padding-left:36px;background-color:var(--bg);background-image
  .big{font-size:44px}
  .tl,.tl input,.tools>input{width:100%}.tl{flex:1}
 }
+/* collapsible side nav (hamburger) */
+.side{overflow-x:hidden}
+.sidehd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:26px}
+.sidehd .brand{margin:0;min-width:0}
+#burger{flex:none}
+@media (min-width:821px){
+ .shell{transition:grid-template-columns .2s ease}
+ .shell.nc{grid-template-columns:68px minmax(0,1fr)}
+ .shell.nc .side{padding:22px 10px}
+ .shell.nc .sidehd{justify-content:center}
+ .shell.nc .brand{display:none}
+ .shell.nc nav#tabs button{font-size:0;gap:0;justify-content:center;padding:11px 0}
+ .shell.nc nav#tabs button.on{box-shadow:none;background:color-mix(in srgb,var(--pri) 16%,var(--panel2))}
+}
+@media (max-width:820px){.sidehd{display:none}}
+/* shift filter in roster toolbar */
+.tl select{width:auto;min-width:150px;max-width:210px}
+@media (max-width:820px){.tl{flex-wrap:wrap}.tl select{flex:1 1 140px;max-width:none}}
+/* avatar zoom (hover 3 s) */
+.avz{position:fixed;z-index:50;pointer-events:none;padding:6px;border-radius:50%;background:var(--panel);border:1px solid var(--bd);box-shadow:0 18px 50px rgba(0,0,0,.55);opacity:0;transform:scale(.6);transition:opacity .18s,transform .18s}
+.avz.on{opacity:1;transform:scale(1)}
+.avz span.av{width:200px;height:200px;font-size:64px;border:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- Not In tags ---- */
+.rr .legend{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2.3fr)}
+.nigrp{display:flex;gap:10px;min-width:0}.nigrp>.lg{flex:1 1 0;min-width:0}
+.mtg{flex:1.3 1 0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rr .legend .mt{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;padding:6px 10px;background:var(--panel2);color:var(--tx);border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:10px;cursor:pointer;font:inherit}
+.rr .legend .mt:hover{background:color-mix(in srgb,var(--c) 14%,var(--panel2))}
+.rr .legend .mt.on{background:color-mix(in srgb,var(--c) 22%,var(--panel2));border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.mt span{font-size:clamp(11px,.95vw,15px);font-weight:600;color:var(--mut);line-height:1.15;text-align:left}.mt.on span{color:var(--tx)}
+.mt b{font-size:clamp(18px,2vw,30px);font-weight:700;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.tg-l{--c:var(--brk)}.tg-r{--c:var(--sn)}.tg-a{--c:var(--bad)}.tg-d{--c:var(--warn)}
+.tg{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);white-space:nowrap}
+.qm .qs{padding:8px 10px 4px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);border-top:1px solid var(--bd);margin-top:4px}
+.qm .qc{color:var(--mut)}.qm .qc::before{background:var(--mut)}
+@media (max-width:820px){.rr .legend{grid-template-columns:repeat(2,minmax(0,1fr))}.nigrp{grid-column:1/-1;flex-direction:column}}
+/* ---- full window / focus mode ---- */
+.clock,#dsum{position:relative}
+.fsb{position:absolute;top:8px;right:10px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid var(--bd);background:var(--panel2);color:var(--mut);border-radius:9px;cursor:pointer;z-index:2}
+.fsb:hover,.fsb:focus-visible{color:var(--tx);border-color:var(--pri)}.fsb svg{width:17px;height:17px}
+body.fp .side,body.fp .top,body.fr .side,body.fr .top{display:none}
+body.fp .shell,body.fr .shell{grid-template-columns:minmax(0,1fr)}
+body.fp .pr,body.fr .pr{grid-template-columns:minmax(0,1fr)}
+body.fp .rr,body.fr .pl{display:none}
+body.fp .pl{width:100%;max-width:820px;margin:0 auto}
+body.fp main,body.fr main{padding-top:16px}
+/* ---- 3D status cards ---- */
+.rr .legend{perspective:900px;gap:14px;padding-bottom:6px}
+.rr .legend .lg{
+  --edge:color-mix(in srgb,var(--c) 55%,#000);
+  position:relative;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,var(--c) 45%,var(--bd));border-left-width:1px;border-radius:16px;
+  background:
+    radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 60%),
+    linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,var(--panel2)),var(--panel));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.25),
+    0 6px 0 var(--edge),0 14px 22px -6px color-mix(in srgb,var(--c) 55%,transparent),0 18px 26px rgba(0,0,0,.35);
+  transform:translateY(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;margin-bottom:6px}
+.rr .legend .lg::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.18) 48%,transparent 60%);transform:translateX(-120%);transition:transform .6s ease}
+.rr .legend .lg::after{content:"";position:absolute;left:0;top:14%;bottom:14%;width:4px;border-radius:0 4px 4px 0;background:var(--c);box-shadow:0 0 12px var(--c)}
+.rr .legend .lg:hover{background:
+    radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--c) 38%,transparent),transparent 60%),
+    linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,var(--panel2)),var(--panel));
+  transform:translateY(-4px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.25),0 10px 0 var(--edge),0 22px 30px -6px color-mix(in srgb,var(--c) 65%,transparent),0 26px 30px rgba(0,0,0,.4)}
+.rr .legend .lg:hover::before{transform:translateX(120%)}
+.rr .legend .lg:active{transform:translateY(5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 0 var(--edge),0 4px 10px color-mix(in srgb,var(--c) 40%,transparent)}
+/* selected = pressed in + glowing ring */
+.rr .legend .lg.on{transform:translateY(4px);border-color:var(--c);
+  background:radial-gradient(120% 100% at 0% 0%,color-mix(in srgb,var(--c) 45%,transparent),transparent 65%),linear-gradient(160deg,color-mix(in srgb,var(--c) 28%,var(--panel2)),color-mix(in srgb,var(--c) 10%,var(--panel)));
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.35),0 2px 0 var(--edge),0 0 0 2px var(--c),0 0 26px color-mix(in srgb,var(--c) 70%,transparent)}
+/* glossy icon badge */
+.rr .legend .lg span{color:var(--tx);opacity:.9;gap:10px}
+.rr .legend .lg span svg.i{box-sizing:content-box;padding:6px;width:1.1em;height:1.1em;border-radius:50%;color:#fff;
+  background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 60%,var(--edge));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 3px 8px color-mix(in srgb,var(--c) 60%,transparent)}
+.rr .legend .lg b{text-shadow:0 2px 0 var(--edge),0 6px 16px color-mix(in srgb,var(--c) 55%,transparent)}
+/* zero count: calm it down so active statuses stand out */
+.rr .legend .lg[data-zero="1"]:not(.on){filter:saturate(.45) brightness(.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 0 var(--edge),0 8px 14px rgba(0,0,0,.25)}
+.rr .legend .lg[data-zero="1"]:not(.on) b{text-shadow:none;opacity:.7}
+.rr .legend .lg[data-zero="1"]:not(.on):hover{filter:none}
+/* Not-in tag buttons: small 3D keys */
+.mtg{gap:10px;align-content:stretch;padding-bottom:6px}
+.rr .legend .mt{--edge:color-mix(in srgb,var(--c) 55%,#000);position:relative;border:1px solid color-mix(in srgb,var(--c) 50%,var(--bd));border-left-width:1px;border-radius:12px;padding:8px 12px;
+  background:linear-gradient(170deg,color-mix(in srgb,var(--c) 22%,var(--panel2)),color-mix(in srgb,var(--c) 6%,var(--panel)));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 0 var(--edge),0 8px 14px -4px color-mix(in srgb,var(--c) 50%,transparent);
+  transform:translateY(0);transition:transform .15s,box-shadow .15s}
+.rr .legend .mt::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 8px var(--c)}
+.rr .legend .mt span{flex:1;color:var(--tx);opacity:.9}
+.rr .legend .mt:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 0 var(--edge),0 12px 18px -4px color-mix(in srgb,var(--c) 60%,transparent)}
+.rr .legend .mt:active,.rr .legend .mt.on{transform:translateY(3px);box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 1px 0 var(--edge),0 0 0 2px var(--c),0 0 18px color-mix(in srgb,var(--c) 65%,transparent)}
+.rr .legend .mt b{text-shadow:0 1px 0 var(--edge)}
+.rr .legend .mt[data-zero="1"]:not(.on){filter:saturate(.45) brightness(.92)}
+:root[data-theme=light] .rr .legend .lg span svg.i{color:#fff}
+@media (prefers-reduced-motion:reduce){.rr .legend .lg,.rr .legend .mt{transition:none!important}.rr .legend .lg::before{display:none}}
+/* ---- fix: tag keys as a 2x2 grid beside "Not in" ---- */
+.rr .legend{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2.4fr);align-items:stretch}
+.rr .legend .nigrp{display:flex;align-items:stretch;gap:14px;min-width:0}
+.rr .legend .nigrp>.lg{flex:1 1 0;min-width:0}
+.rr .legend .mtg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;flex:1.25 1 0;min-width:0;align-items:stretch;padding:0 0 6px;margin-bottom:6px;font-size:inherit}
+.rr .legend .mt{width:100%;min-width:0;padding:8px 12px 10px;gap:8px;justify-content:flex-start}
+.rr .legend .mt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(12px,1vw,15px)}
+.rr .legend .mt b{margin-left:auto;font-size:clamp(20px,2.1vw,30px)}
+@media (max-width:1100px){.rr .legend{grid-template-columns:repeat(2,minmax(0,1fr))}.rr .legend .nigrp{grid-column:1/-1}}
+@media (max-width:560px){.rr .legend .nigrp{flex-direction:column}}
+/* ---- floating Punch window (roster full screen) ---- */
+.pl{scrollbar-width:none;-ms-overflow-style:none}.pl::-webkit-scrollbar{display:none;width:0;height:0}
+.pwbar,#pwFab{display:none}
+body.fr .pl{
+  --pwe:color-mix(in srgb,var(--pri) 45%,#000);
+  display:flex;flex-direction:column;gap:10px;position:fixed;right:24px;bottom:64px;z-index:25;
+  width:min(380px,calc(100vw - 32px));height:auto;max-height:min(640px,calc(100vh - 96px));overflow:auto;padding:0 12px 12px;
+  background:linear-gradient(170deg,color-mix(in srgb,var(--pri) 9%,var(--panel)),var(--panel));
+  border:1px solid color-mix(in srgb,var(--pri) 40%,var(--bd));border-radius:18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 0 var(--pwe),0 18px 40px rgba(0,0,0,.45),0 0 34px -6px color-mix(in srgb,var(--pri) 45%,transparent);
+  transform-origin:var(--ox,100%) var(--oy,100%);transform:scale(1);opacity:1;visibility:visible;
+  transition:transform .42s cubic-bezier(.2,.9,.3,1.12),opacity .22s ease,visibility 0s}
+body.fr .pl .clock{display:none}
+body.fr #dlast{display:none}
+body.fr .pl .card{padding:12px 14px;background:var(--panel2)}
+body.fr .pwbar{display:flex;align-items:center;gap:9px;position:sticky;top:0;z-index:3;margin:0 -12px;padding:10px 10px 10px 14px;cursor:grab;user-select:none;touch-action:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 24%,var(--panel2)),color-mix(in srgb,var(--pri) 8%,var(--panel)));border-bottom:1px solid color-mix(in srgb,var(--pri) 35%,var(--bd))}
+body.fr .pwbar:active{cursor:grabbing}
+.pwdot{width:9px;height:9px;border-radius:50%;background:var(--pri);box-shadow:0 0 10px var(--pri);animation:pwpulse 2s ease-in-out infinite}
+.pwbar b{font-size:14px;letter-spacing:-.01em}
+.pwtime{margin-left:auto;font-variant-numeric:tabular-nums;font-size:13px;color:var(--mut)}
+.pwmin{width:30px;height:28px;display:grid;place-items:center;padding:0;border:1px solid var(--bd);border-radius:9px;background:var(--panel2);color:var(--tx);cursor:pointer;
+  box-shadow:0 3px 0 color-mix(in srgb,var(--bd) 80%,#000);transition:transform .12s,box-shadow .12s}
+.pwmin:hover{border-color:var(--pri);color:var(--pri)}
+.pwmin:active{transform:translateY(3px);box-shadow:none}
+.pwmin svg{width:16px;height:16px}
+/* minimized: window shrinks into the floating button */
+body.fr.pm .pl{transform:scale(.06);opacity:0;visibility:hidden;pointer-events:none;
+  transition:transform .36s cubic-bezier(.55,0,.75,.2),opacity .26s ease .06s,visibility 0s linear .36s}
+body.fr #pwFab{display:flex;align-items:center;gap:9px;position:fixed;right:24px;bottom:64px;z-index:25;padding:11px 18px 11px 14px;border:0;border-radius:99px;cursor:pointer;
+  font:inherit;font-weight:700;font-size:14px;color:var(--ink);
+  background:linear-gradient(170deg,color-mix(in srgb,var(--pri) 78%,#fff),var(--pri));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 5px 0 color-mix(in srgb,var(--pri) 50%,#000),0 14px 26px -4px color-mix(in srgb,var(--pri) 60%,transparent);
+  transform:scale(0);opacity:0;pointer-events:none;transform-origin:100% 100%;transition:transform .3s cubic-bezier(.2,.9,.3,1.3),opacity .18s,box-shadow .12s}
+body.fr.pm #pwFab{transform:scale(1);opacity:1;pointer-events:auto;transition-delay:.18s,.18s,0s}
+body.fr.pm #pwFab:hover{transform:translateY(-3px) scale(1.03)}
+body.fr.pm #pwFab:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 color-mix(in srgb,var(--pri) 50%,#000)}
+#pwFab svg{width:19px;height:19px}
+#pwFab .pwdot{background:var(--ink);box-shadow:none;width:7px;height:7px;opacity:.7}
+@keyframes pwpulse{50%{opacity:.45;transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){body.fr .pl,body.fr #pwFab,.pwdot{transition:none!important;animation:none!important}}
 </style></head><body>
 <div id="act" hidden><div class="card"><h1>Activate this device</h1><p class="mut">This app runs on one device only. Send the Device Code below to your Admin, then paste the Activation Key you receive.</p>
 <label>Device Code</label><div class="code" id="dcode">…</div><div class="row" style="margin-top:8px"><button class="btn g" id="cpy">Copy code</button></div>
@@ -222,51 +375,58 @@ input[type=search]{padding-left:36px;background-color:var(--bg);background-image
 
 <div id="app" hidden><div class="shell">
 <aside class="side">
-<div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><b>Attendance</b><span>Time clock</span></div></div>
+<div class="sidehd"><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><b>Attendance</b><span>Time clock</span></div></div><button type="button" class="more" id="burger" aria-label="Collapse menu" aria-expanded="true" aria-controls="tabs" title="Collapse menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
 <nav id="tabs" aria-label="Main">
-<button data-v="punch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Punch</button>
-<button data-v="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V10M12 21V4M19 21v-7"/></svg>Reports</button>
-<button data-v="emp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2 .7 3.5 2.4 3.5 5.6"/></svg>Employees</button>
-<button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
+<button data-v="punch" title="Punch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Punch</button>
+<button data-v="rep" title="Reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V10M12 21V4M19 21v-7"/></svg>Reports</button>
+<button data-v="emp" title="Employees"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2 .7 3.5 2.4 3.5 5.6"/></svg>Employees</button>
+<button data-v="set" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
 </nav></aside>
 <div class="wrap">
 <header class="top"><div><h1 id="ptitle">Punch clock</h1><div id="sub"></div></div><div style="display:flex;gap:8px;align-items:center"><button type="button" class="more" id="thm" title="Switch theme"></button><span class="pill" id="net" role="status" aria-live="polite"><i></i><span id="netTx">Online</span></span></div></header>
 <main>
 <section id="v-punch"><div class="pr">
-<div class="pl">
-<div class="card clock"><b id="clk"></b><div id="dt"></div></div>
+<div class="pl"><div class="pwbar" id="pwbar"><span class="pwdot"></span><b>Punch</b><span class="pwtime" id="pwtime"></span><button type="button" class="pwmin" id="pwmin" title="Minimize (Alt+P)" aria-label="Minimize punch window"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button></div>
+<div class="card clock"><button type="button" class="fsb" data-m="p"></button><b id="clk"></b><div id="dt"></div></div>
 <div class="card"><label for="uid" style="margin-top:0">User ID</label><div class="row"><input id="uid" autocomplete="off" autocapitalize="off" placeholder="Type or scan a User ID"><button class="btn" id="go">Go</button></div><button class="btn g wide" id="scanBtn" style="margin-top:8px">Scan with camera</button></div>
 <div class="card" id="pcard" hidden></div><div class="card empty" id="pempty"><b>Waiting for a User ID</b>Type or scan an ID to see which punches are available.</div>
 <div class="card" id="dlast"></div>
 </div>
 <div class="rr" id="v-dash"></div>
 </div></section>
-<section id="v-rep" hidden><div class="card"><div class="row"><div><label for="rf" style="margin-top:0">From</label><input type="date" id="rf"></div><div><label for="rt" style="margin-top:0">To</label><input type="date" id="rt"></div><div><label for="re" style="margin-top:0">Employee</label><select id="re"></select></div><div><label for="rr" style="margin-top:0">Role</label><select id="rr"></select></div></div>
+<section id="v-rep" hidden><div class="card"><div class="row"><div><label for="rf" style="margin-top:0">From</label><input type="date" id="rf"></div><div><label for="rt" style="margin-top:0">To</label><input type="date" id="rt"></div><div><label for="re" style="margin-top:0">Employee</label><select id="re"></select></div><div><label for="rr" style="margin-top:0">Role</label><select id="rr"></select></div><div><label for="rsh" style="margin-top:0">Shift</label><select id="rsh"></select></div></div>
 <div class="row" style="margin-top:14px"><button class="btn" id="csv">Export report (CSV)</button><button class="btn g" id="raw">Export raw punches</button></div></div>
 <div class="card flush"><div class="sc tall" id="rtab"></div><div class="foot"><span id="rcount"></span></div></div></section>
 <section id="v-emp" hidden><div class="card flush"><div class="tools"><input id="esr" type="search" placeholder="Search ID, name, role, shift" aria-label="Search employees"><button class="btn" id="enew">Add employee</button></div><div class="sc" id="etab"></div></div></section>
 <section id="v-set" hidden><div class="two">
 <div class="card"><div class="row"><div><label for="s1" style="margin-top:0">DC code</label><input id="s1"></div><div><label for="s2" style="margin-top:0">DC description</label><input id="s2"></div></div><label for="s3">Department</label><input id="s3">
-<div class="row"><div><label for="s4">Default shift start</label><input type="time" id="s4"></div><div><label for="s5">Default shift end</label><input type="time" id="s5"></div></div>
+<label>Shifts</label><p class="mut" style="font-size:13px;margin:4px 0 12px">Name each shift and set its hours. If the end is earlier than the start, the shift runs overnight (for example 6 PM to 6 AM).</p><div id="shl"></div><div class="row"><button type="button" class="btn g sm" id="shadd">Add shift</button></div>
+<label for="s4">Default shift (for employees with no shift set)</label><select id="s4"></select>
+<div class="row"><div><label for="s7">Break allowance (hours)</label><input type="number" id="s7" min="0" step="0.25" inputmode="decimal"></div><div><label for="s8">Snack allowance (hours)</label><input type="number" id="s8" min="0" step="0.25" inputmode="decimal"></div></div>
+<p class="mut" style="font-size:13px;margin:6px 0 0">Time spent on Break Out or Snack Out beyond these hours, added up for the shift, counts as Over Break or Over Snack. Use 0 for no limit. For example, 0.25 is 15 minutes.</p>
+<label style="display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600"><input type="checkbox" id="s10" style="width:auto;margin:0"> Smart punch: one break and one snack per shift</label><p class="mut" style="font-size:13px;margin:4px 0 0">When on, Break Out and Snack Out are disabled once that break or snack has been completed. Turn off if employees may take several breaks.</p>
 <label for="s6">Admin PIN (locks Roster, Reports, Employees and Settings; leave blank for no PIN)</label><input id="s6" type="password" inputmode="numeric" autocomplete="new-password" placeholder="New PIN">
+<label for="s9">Recovery code (used by "Forgot PIN?" on the lock screen; keep it written down somewhere safe)</label><input id="s9" type="password" autocomplete="new-password" placeholder="Set or change recovery code"><div class="mut" id="recSt" style="font-size:13px;margin-top:6px"></div>
 <div class="row" style="margin-top:16px"><button class="btn" id="ssave">Save settings</button></div></div>
 <div style="display:grid;gap:16px">
 <div class="card"><b id="tAp">Appearance</b><label style="margin-top:12px">Theme</label><div class="chips" id="thmChips"><button type="button" class="chip" data-th="dark">Dark</button><button type="button" class="chip" data-th="light">Light</button><button type="button" class="chip" data-th="auto">Auto</button></div><label>Accent color</label><div class="sw" id="accSw"></div></div>
-<div class="card"><b id="tImp">Import employees (CSV)</b><p class="mut" style="font-size:13px;margin:6px 0 12px">Columns: User ID, Name, Role, Shift, Department. Existing User IDs are updated, new ones are added. Nobody is deleted.</p><div class="row"><div><input type="file" id="imp" accept=".csv,.txt,text/csv"></div><button class="btn g" id="tpl">Download template</button></div></div>
+<div class="card"><b id="tImp">Import employees (CSV)</b><p class="mut" style="font-size:13px;margin:6px 0 12px">Columns: User ID, Name, Role, Shift (a shift name like Day or Night), Department. Existing User IDs are updated, new ones are added. Nobody is deleted.</p><div class="row"><div><input type="file" id="imp" accept=".csv,.txt,text/csv"></div><button class="btn g" id="tpl">Download template</button></div></div>
 <div class="card"><b id="tBk">Backup</b><div class="row" style="margin-top:12px"><button class="btn g" id="bk">Download backup</button><div><input type="file" id="rs" accept=".json"></div></div></div>
 </div></div></section>
 </main></div></div></div>
 
 <div class="modal" id="scanBox" hidden><div class="card"><div id="reader"></div><div class="err" id="scanErr"></div><button class="btn g wide" id="scanX" style="margin-top:8px">Cancel</button></div></div>
-<div class="modal" id="pinBox" hidden><div class="card"><b>Admin PIN</b><input id="pinIn" type="password" inputmode="numeric" aria-label="Admin PIN" style="margin:12px 0"><div class="err" id="pinErr"></div><div class="row"><button class="btn" id="pinOk">Unlock</button><button class="btn g" id="pinNo">Cancel</button></div></div></div>
+<div class="modal" id="pinBox" hidden><div class="card"><div id="pinMain"><b>Admin PIN</b><input id="pinIn" type="password" inputmode="numeric" aria-label="Admin PIN" style="margin:12px 0"><div class="err" id="pinErr"></div><div class="row"><button class="btn" id="pinOk">Unlock</button><button class="btn g" id="pinNo">Cancel</button></div><button type="button" class="btn g sm" id="pinFg" style="margin-top:12px">Forgot PIN?</button></div>
+<div id="pinRec" hidden><b>Forgot PIN</b><p class="mut" style="font-size:13px;margin:8px 0 0">Enter the recovery code set in Settings. The PIN will be removed so you can set a new one.</p><input id="recIn" type="password" aria-label="Recovery code" style="margin:12px 0"><div class="err" id="recErr"></div><div class="row"><button class="btn" id="recOk">Reset PIN</button><button class="btn g" id="recNo">Back</button></div></div></div></div>
 <div class="modal" id="empBox" hidden><div class="card"><b id="etitle">Add employee</b>
 <div class="who2" style="margin:14px 0 2px"><span id="ephoto"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn g sm" id="eup">Upload photo</button><button type="button" class="btn d sm" id="erm" hidden>Remove</button></div></div><input type="file" id="efile" accept="image/*" hidden>
 <label for="eid">User ID</label><input id="eid" autocomplete="off"><label for="enm">Full name</label><input id="enm" autocomplete="off">
-<div class="row"><div><label for="erl">Role</label><input id="erl" list="roles" placeholder="e.g. Picker"><datalist id="roles"></datalist></div><div><label for="esh">Shift</label><input id="esh" list="shifts" placeholder="e.g. 08:00-17:00"><datalist id="shifts"></datalist></div></div>
+<div class="row"><div><label for="erl">Role</label><input id="erl" list="roles" placeholder="e.g. Picker"><datalist id="roles"></datalist></div><div><label for="esh">Shift</label><select id="esh"></select></div></div>
 <label for="edp">Department (optional)</label><input id="edp" autocomplete="off"><div class="err" id="eerr"></div>
 <div class="row" style="margin-top:8px"><button class="btn" id="esave">Save</button><button class="btn g" id="ecancel">Cancel</button><button class="btn d" id="edel" hidden>Delete</button></div></div></div>
 <div class="modal" id="impBox" hidden><div class="card"><b>Import preview</b><div id="impSum" style="margin:10px 0"></div><div class="err" id="impErr" style="white-space:pre-wrap;max-height:140px;overflow:auto"></div><div class="row"><button class="btn" id="impOk">Import</button><button class="btn g" id="impNo">Cancel</button></div></div></div>
 <div id="toast" hidden></div>
+<button type="button" id="pwFab" aria-label="Open punch window" title="Open Punch (Alt+P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Punch<span class="pwdot"></span></button>
 <script>
 const PUB={"kty":"EC","x":"TAi0NiXNsrpyGJw24T2X-sfP-dJ_E6ayvlfaonFFKlk","y":"bTZwovMdWGOKW40Z2_NYqLHiH0YqrGMEyzZ-mlDNMms","crv":"P-256"};
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
@@ -291,13 +451,14 @@ history:'<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5M12 8v4l3 2"/>',file:
 save:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
 palette:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.7 17 3 12 3z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/>',
 database:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>'};
+IX.expand='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>';IX.shrink='<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
 const SI={'Working':'ok','On Break':'Break Out','On Snack':'Snack Out','Timed Out':'Time Out','Not In':'userx'};
 const ico=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IX[n]||IC[n]||''}</svg>`;
 const BI={'#go':['arrowr'],'#scanBtn':['camera'],'#dexp':['download'],'#dprev':['chevl'],'#dnext':['chevr','end'],'#csv':['download'],'#raw':['file'],'#enew':['plus'],'#esave':['check'],'#ecancel':['x'],'#erm':['x'],'#impOk':['upload'],'#impNo':['x'],'#pinOk':['unlock'],'#pinNo':['x'],'#scanX':['x'],'#cpy':['copy'],'#abtn':['key'],'#tpl':['download'],'#bk':['download'],'#ssave':['save'],'label[for=uid]':['idcard'],'#pempty':['idcard','big'],'#tImp':['upload'],'#tBk':['database'],'#tAp':['palette']};
 function decorate(){for(const k in BI){const el=document.querySelector(k);if(!el||el.querySelector(':scope>svg.i'))continue;el.insertAdjacentHTML(BI[k][1]==='end'?'beforeend':'afterbegin',ico(BI[k][0],BI[k][1]||''))}}
 const WK=['Break Out','Snack Out','Time Out'];
 const NEXT={'':['Time In'],'Time Out':['Time In'],'Time In':WK,'Break In':WK,'Snack In':WK,'Break Out':['Break In'],'Snack Out':['Snack In']};
-let S={},DL=null,unlocked=false,pinRes=null;
+let S={},DL=null,unlocked=false,pinRes=null,REC='',recBad=0,recLock=0;
 try{window.claude&&window.claude.use('downloads').then(d=>DL=d).catch(()=>{})}catch(e){}
 /* ---- storage: IndexedDB (works offline) ---- */
 let DB=null;
@@ -308,15 +469,21 @@ function putMany(list){return new Promise((res,rej)=>{try{const t=DB.transaction
 const putEmp=o=>dbw('emps','put',o),delEmp=id=>dbw('emps','delete',id);
 function addLog(l){return new Promise((res,rej)=>{try{const t=DB.transaction('logs','readwrite'),r=t.objectStore('logs').add({...l});r.onsuccess=()=>{l.seq=r.result};t.oncomplete=()=>res();t.onerror=t.onabort=()=>rej(t.error)}catch(e){rej(e)}})}
 function replaceAll(o){return new Promise((res,rej)=>{try{const t=DB.transaction(['emps','logs','meta'],'readwrite'),E=t.objectStore('emps'),L=t.objectStore('logs'),M=t.objectStore('meta');E.clear();L.clear();o.emps.forEach(e=>E.put(e));o.logs.forEach(l=>L.add({...l}));M.put(o.settings,'settings');o.pin?M.put(o.pin,'pin'):M.delete('pin');t.oncomplete=()=>res();t.onerror=t.onabort=()=>rej(t.error)}catch(e){rej(e)}})}
-function norm(o){o.settings=Object.assign({dcCode:'',dcDesc:'',dept:'',shiftStart:'08:00',shiftEnd:'17:00',theme:'dark',accent:'Orange'},o.settings);o.emps=o.emps||[];o.logs=(o.logs||[]).map(({seq,...l})=>l).sort((a,b)=>a.ts-b.ts);return o}
+const DEF_SHIFTS=[{name:'Day',start:'06:00',end:'18:00'},{name:'Night',start:'18:00',end:'06:00'}];
+function norm(o){o.settings=Object.assign({dcCode:'',dcDesc:'',dept:'',shifts:DEF_SHIFTS.map(x=>({...x})),defaultShift:'Day',breakHrs:1,snackHrs:0.25,oneEach:true,theme:'dark',accent:'Orange'},o.settings);if(!Array.isArray(o.settings.shifts)||!o.settings.shifts.length)o.settings.shifts=DEF_SHIFTS.map(x=>({...x}));o.emps=o.emps||[];o.logs=(o.logs||[]).map(({seq,...l})=>l).sort((a,b)=>a.ts-b.ts);return o}
 async function load(){S={settings:{},emps:[],logs:[]};
 try{DB=await idbOpen();const g=(st,k)=>reqP(DB.transaction(st).objectStore(st).get(k)),ga=st=>reqP(DB.transaction(st).objectStore(st).getAll());
-S.settings=(await g('meta','settings'))||{};S.pin=await g('meta','pin');S.emps=await ga('emps');S.logs=await ga('logs');
+S.settings=(await g('meta','settings'))||{};S.pin=await g('meta','pin');S.tags=(await g('meta','tags'))||{};REC=(await g('meta','rec'))||'';S.emps=await ga('emps');S.logs=await ga('logs');
 if(!(await g('meta','migrated'))){let old=null;try{old=JSON.parse(localStorage.getItem('att_v1'))}catch(e){}
 if(old&&!S.emps.length&&!S.logs.length){S=norm(old);await replaceAll(S)}await dbw('meta','put',1,'migrated')}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 catch(e){DB=null;toast('Device storage unavailable — data will be lost when this page closes')}
-S=norm(S)}
+S=norm(S);if(!S.tags||typeof S.tags!=='object')S.tags={}}
+const TAGS=[['On Leave','l'],['Rest Day','r'],['Late','d'],['Absent','a']];
+const tagOf=id=>((S.tags||{})[dkey(Date.now())]||{})[id]||'';
+async function setTag(id,t){S.tags=S.tags||{};const k=dkey(Date.now());const day=S.tags[k]=S.tags[k]||{};if(t)day[id]=t;else delete day[id];
+const keep=dkey(Date.now()-14*864e5);for(const d in S.tags)if(d<keep)delete S.tags[d];
+try{await dbw('meta','put',S.tags,'tags')}catch(e){toast('Could not save tag on this device')}rDash()}
 async function save(){try{if(!DB)throw 0;await new Promise((res,rej)=>{const t=DB.transaction('meta','readwrite'),m=t.objectStore('meta');m.put(S.settings,'settings');S.pin?m.put(S.pin,'pin'):m.delete('pin');t.oncomplete=()=>res();t.onerror=t.onabort=()=>rej(t.error)})}catch(e){toast('Could not save data on this device')}}
 async function getKey(){let k='';try{if(DB)k=await reqP(DB.transaction('meta').objectStore('meta').get('att_key'))}catch(e){}if(!k)try{k=localStorage.getItem('att_key')||''}catch(e){}return k||''}
 async function setKey(v){await dbw('meta','put',v,'att_key');try{localStorage.setItem('att_key',v)}catch(e){}}
@@ -349,62 +516,85 @@ $('#abtn').onclick=async()=>{const v=$('#akey').value.trim();if(v&&await verify(
 /* ---- data helpers ---- */
 const emp=id=>S.emps.find(e=>e.id===id)||{id,name:'(deleted)'};
 function lastLog(id){for(let i=S.logs.length-1;i>=0;i--)if(S.logs[i].emp===id)return S.logs[i]}
-function allowed(l){if(!l)return NEXT[''];if(l.type!=='Time Out'&&Date.now()-l.ts>16*36e5)return NEXT[''];return NEXT[l.type]}
+function allowed(l){if(!l)return NEXT[''];if(l.type!=='Time Out'&&Date.now()-l.ts>16*36e5)return NEXT[''];let a=NEXT[l.type];if(S.settings.oneEach!==false&&a.length>1){const mine=S.logs.filter(x=>x.emp===l.emp);let k=mine.length-1;while(k>=0&&mine[k].type!=='Time In')k--;const sub=mine.slice(Math.max(k,0));
+if(sub.some(x=>x.type==='Break In'))a=a.filter(t=>t!=='Break Out');if(sub.some(x=>x.type==='Snack In'))a=a.filter(t=>t!=='Snack Out')}return a}
 function status(e){const l=lastLog(e.id);if(!l||(l.type==='Time Out'&&l.ts<today0())||(l.type!=='Time Out'&&Date.now()-l.ts>16*36e5))return'Not In';return{'Time In':'Working','Break In':'Working','Snack In':'Working','Break Out':'On Break','Snack Out':'On Snack','Time Out':'Timed Out'}[l.type]}
-function shiftStartOf(id){const e=S.emps.find(x=>x.id===id),m=e&&e.shift&&String(e.shift).match(/(\d{1,2}):(\d{2})\s*(?:-|–|to)\s*\d{1,2}:\d{2}/i);return m?pad(m[1])+':'+m[2]:S.settings.shiftStart}
-function lateMin(ts,id){const [h,m]=shiftStartOf(id).split(':').map(Number),d=new Date(ts);d.setHours(h,m,0,0);return Math.max(0,Math.round((ts-d.getTime())/6e4))}
+/* ---- shifts: named shifts with start/end (end earlier than start = overnight) ---- */
+const t12=h=>{const [H,M]=String(h).split(':').map(Number),a=H>=12?'PM':'AM';return ((H%12)||12)+(M?':'+pad(M):'')+' '+a};
+const rng=x=>t12(x.start)+'–'+t12(x.end);
+const sh=()=>S.settings.shifts||[];
+function dflt(){const l=sh();return l.find(x=>x.name===S.settings.defaultShift)||l[0]||{name:'',start:'08:00',end:'17:00'}}
+function shiftInfo(e){const v=String(e&&e.shift||'').trim();let x,known=true;
+if(!v)x=dflt();else{x=sh().find(y=>y.name.toLowerCase()===v.toLowerCase());
+if(!x){const m=v.match(/(\d{1,2}):(\d{2})\s*(?:-|–|—|to)\s*(\d{1,2}):(\d{2})/i);if(m)x={name:v,start:pad(m[1])+':'+m[2],end:pad(m[3])+':'+m[4]};else{const d=dflt();x={name:v,start:d.start,end:d.end};known=false}}}
+return{name:x.name,start:x.start,end:x.end,night:x.end<x.start,range:known?rng(x):'',time24:known?x.start+'-'+x.end:'',label:x.name+(known?' ('+rng(x)+')':'')}}
+const shiftOf=e=>shiftInfo(e).name;
+function shiftNames(){const d=sh().map(x=>x.name),o=[...new Set(S.emps.map(shiftOf))];return[...d.filter(n=>o.includes(n)),...o.filter(n=>!d.includes(n)).sort()]}
+function shiftCell(e){const i=shiftInfo(e);return'<b>'+esc(i.name)+'</b>'+(i.range?'<br><span class="mut" style="font-size:12px">'+esc(i.range)+'</span>':'')}
+/* the date a punch belongs to: a night-shift punch after midnight still counts for the day the shift started */
+function shiftDate(ts,id){const i=shiftInfo(emp(id)),d=new Date(ts);if(i.night){const[eh,em]=i.end.split(':').map(Number);if(d.getHours()*60+d.getMinutes()<eh*60+em)d.setDate(d.getDate()-1)}return dkey(d.getTime())}
+function lateMin(ts,id){const i=shiftInfo(emp(id)),[h,m]=i.start.split(':').map(Number),d=new Date(ts);
+if(i.night){const[eh,em]=i.end.split(':').map(Number);if(d.getHours()*60+d.getMinutes()<eh*60+em)d.setDate(d.getDate()-1)}
+d.setHours(h,m,0,0);return Math.max(0,Math.round((ts-d.getTime())/6e4))}
 function sessions(){const by={};S.logs.slice().sort((a,b)=>a.ts-b.ts).forEach(l=>(by[l.emp]=by[l.emp]||[]).push(l));const rows=[];
-for(const id in by){let c=null;for(const l of by[id]){const t=l.type;if(t==='Time In'){c={emp:id,date:dkey(l.ts),p:{'Time In':l.ts},brk:0,snk:0};rows.push(c);continue}if(!c)continue;
+for(const id in by){let c=null;for(const l of by[id]){const t=l.type;if(t==='Time In'){c={emp:id,date:shiftDate(l.ts,id),p:{'Time In':l.ts},brk:0,snk:0};rows.push(c);continue}if(!c)continue;
 if(t.endsWith('Out')&&t!=='Time Out'){if(!c.p[t])c.p[t]=l.ts;c[t]=l.ts}else{c.p[t]=l.ts;if(t==='Break In'&&c['Break Out']){c.brk+=l.ts-c['Break Out'];c['Break Out']=0}if(t==='Snack In'&&c['Snack Out']){c.snk+=l.ts-c['Snack Out'];c['Snack Out']=0}}}}
-rows.forEach(r=>{r.late=lateMin(r.p['Time In'],r.emp);r.brkM=Math.round(r.brk/6e4);r.snkM=Math.round(r.snk/6e4);r.worked=r.p['Time Out']?+((r.p['Time Out']-r.p['Time In']-r.brk-r.snk)/36e5).toFixed(2):''});return rows}
+const LB=Math.round((+S.settings.breakHrs||0)*60),LS=Math.round((+S.settings.snackHrs||0)*60),nowT=Date.now(),open=(r,k)=>!r.p['Time Out']&&r[k]&&nowT-r[k]<16*36e5?nowT-r[k]:0;
+rows.forEach(r=>{r.late=lateMin(r.p['Time In'],r.emp);r.brkM=Math.round(r.brk/6e4);r.snkM=Math.round(r.snk/6e4);r.ovB=LB?Math.max(0,Math.round((r.brk+open(r,'Break Out'))/6e4)-LB):0;r.ovS=LS?Math.max(0,Math.round((r.snk+open(r,'Snack Out'))/6e4)-LS):0;r.worked=r.p['Time Out']?+((r.p['Time Out']-r.p['Time In']-r.brk-r.snk)/36e5).toFixed(2):''});return rows}
 /* ---- punch ---- */
 let cur=null,clr;
 function lookup(raw){const id=String(raw||'').trim().toLowerCase();if(!id)return;$('#uid').value='';const e=S.emps.find(x=>x.id.toLowerCase()===id);if(!e){toast('User ID “'+raw+'” not found');return}cur=e.id;card()}
 function card(){const c=$('#pcard'),e=S.emps.find(x=>x.id===cur);clearTimeout(clr);if(!e){c.hidden=true;return}const l=lastLog(e.id),nx=allowed(l),dp=e.dept||S.settings.dept;c.hidden=false;
-c.innerHTML=`<div class="who">${av(e,'lg')}<div><b>${esc(e.name)}</b><span>ID ${esc(e.id)}${e.role?', '+esc(e.role):''}${e.shift?', shift '+esc(e.shift):''}${dp?', '+esc(dp):''}</span><span>${l?'Last punch: '+esc(l.type)+' on '+dkey(l.ts)+' at '+tkey(l.ts):'No punches yet'}</span></div></div><div class="grid">${TYPES.map(t=>`<button class="fn ${CLS[t]}" data-t="${t}" ${nx.includes(t)?'':'disabled'}>${ic(t)}${t}</button>`).join('')}</div>`;
+c.innerHTML=`<div class="who">${av(e,'lg')}<div><b>${esc(e.name)}</b><span>ID ${esc(e.id)}${e.role?', '+esc(e.role):''}${e.shift?', shift '+esc(shiftInfo(e).label):''}${dp?', '+esc(dp):''}</span><span>${l?'Last punch: '+esc(l.type)+' on '+dkey(l.ts)+' at '+tkey(l.ts):'No punches yet'}</span></div></div><div class="grid">${TYPES.map(t=>`<button class="fn ${CLS[t]}" data-t="${t}" ${nx.includes(t)?'':'disabled'}>${ic(t)}${t}</button>`).join('')}</div>`;
 clr=setTimeout(()=>{cur=null;card()},20000)}
 $('#pcard').onclick=async ev=>{const b=ev.target.closest('.fn');if(!b||b.disabled)return;const e=emp(cur),t=b.dataset.t,ts=Date.now();if(!allowed(lastLog(cur)).includes(t))return;const lg={emp:cur,type:t,ts};S.logs.push(lg);try{await addLog(lg)}catch(x){S.logs.pop();toast('⚠ Punch NOT saved. Device storage failed.');return}
-rDash();$('#pcard').innerHTML=`<div class="done">✔ ${esc(e.name)} — ${t} at ${tkey(ts)}${navigator.onLine?'':'<br><small style="color:var(--mut)">Saved offline on this device</small>'}</div>`;clearTimeout(clr);clr=setTimeout(()=>{cur=null;card();$('#uid').focus()},2500)};
+rDash();$('#pcard').innerHTML=`<div class="done">✔ ${esc(e.name)} — ${t} at ${tkey(ts)}${navigator.onLine?'':'<br><small style="color:var(--mut)">Saved offline on this device</small>'}</div>`;keepFocus(true);clearTimeout(clr);clr=setTimeout(()=>{cur=null;card();keepFocus(true)},2500)};
 $('#go').onclick=()=>lookup($('#uid').value);$('#uid').onkeydown=e=>{if(e.key==='Enter')lookup($('#uid').value)};
 let qr;async function scan(){$('#scanBox').hidden=false;$('#scanErr').textContent='';try{await loadQR();qr=new Html5Qrcode('reader',{verbose:false,experimentalFeatures:{useBarCodeDetectorIfSupported:true}});await qr.start({facingMode:'environment'},{fps:10,qrbox:{width:280,height:200}},t=>{stopScan();lookup(t)},()=>{})}catch(e){$('#scanErr').textContent='Camera unavailable ('+(e.message||e)+'). Type the ID or use a scanner device.'}}
 async function stopScan(){try{await qr?.stop();qr?.clear()}catch(e){}$('#scanBox').hidden=true}
 $('#scanBtn').onclick=scan;$('#scanX').onclick=stopScan;
-const tickNow=()=>{const d=new Date();$('#clk').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});$('#dt').textContent=d.toLocaleDateString([],{weekday:'long',year:'numeric',month:'long',day:'numeric'})};setInterval(tickNow,1000);
+const tickNow=()=>{const d=new Date();$('#clk').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});const dc=document.getElementById('dclk');if(dc)dc.textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});$('#dt').textContent=d.toLocaleDateString([],{weekday:'long',year:'numeric',month:'long',day:'numeric'})};setInterval(tickNow,1000);
 /* ---- dashboard ---- */
 const ini=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const hue=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))%360;return h};
 const av=(e,c='')=>typeof e.photo==='string'&&e.photo.startsWith('data:image/')?`<span class="av ${c}"><img src="${esc(e.photo)}" alt=""></span>`:`<span class="av tint ${c}" style="--h:${hue(e.id)}">${esc(ini(e.name))}</span>`;
 const SC={'Working':'w','On Break':'b','On Snack':'s','Timed Out':'t','Not In':'n'};
-let dQ='',dRole='',dPage=0,PG=10,dSt='';
-function roster(){const td=dkey(Date.now()),ss=sessions().filter(r=>r.date===td);return S.emps.map(e=>({e,st:status(e),r:ss.filter(x=>x.emp===e.id).pop()}))}
+let dQ='',dRole='',dShift='',dPage=0,PG=10,dSt='';
+function roster(){const all=sessions(),now=Date.now();return S.emps.map(e=>{const st=status(e),mine=all.filter(x=>x.emp===e.id),td=shiftDate(now,e.id);let r=mine.filter(x=>x.date===td).pop();if(!r&&st!=='Not In')r=mine[mine.length-1];return{e,st,r}})}
 function rDash(){const v=$('#v-dash');
 if(!v.dataset.ready){v.dataset.ready='1';
 v.innerHTML=`<div class="card" id="dsum"></div>
-<div class="card flush rtable"><div class="tools"><div class="chips" id="dchips"></div><div class="tl"><input id="dq" type="search" placeholder="Search name or ID" aria-label="Search employees"><button class="btn g" id="dexp">Export today</button></div></div>
-<div class="sc"><table><thead><tr><th>Employee</th><th>Role</th><th>Shift</th><th>Time in</th><th>Time out</th><th>Late</th><th>Status</th><th class="act"><span class="sr">Quick punch</span></th></tr></thead><tbody id="dbody"></tbody></table></div>
+<div class="card flush rtable"><div class="tools"><div class="chips" id="dchips"></div><div class="tl"><select id="dsh" aria-label="Filter by shift" title="Filter by shift"></select><input id="dq" type="search" placeholder="Search name or ID" aria-label="Search employees"><button class="btn g" id="dexp">Export today</button></div></div>
+<div class="sc"><table><thead><tr><th>Employee</th><th>Role</th><th>Shift</th><th>Time in</th><th>Time out</th><th>Late</th><th>Over Break</th><th>Over Snack</th><th>Status</th><th class="act"><span class="sr">Quick punch</span></th></tr></thead><tbody id="dbody"></tbody></table></div>
 <div class="foot"><span id="dcount"></span><div class="pg"><button class="btn g sm" id="dprev" aria-label="Previous page">Previous</button><button class="btn g sm" id="dnext" aria-label="Next page">Next</button></div></div></div>`;
 $('#dq').oninput=e=>{dQ=e.target.value;dPage=0;drawDash()};
+$('#dsh').onchange=e=>{dShift=e.target.value;dPage=0;drawDash()};
 $('#dchips').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;dRole=b.dataset.r;dPage=0;drawDash()};
-$('#dsum').onclick=e=>{const b=e.target.closest('.lg');if(!b)return;dSt=dSt===b.dataset.k?'':b.dataset.k;dPage=0;drawDash()};
+$('#dsum').onclick=e=>{const b=e.target.closest('.lg,.mt');if(!b)return;dSt=dSt===b.dataset.k?'':b.dataset.k;dPage=0;drawDash()};
 $('#dbody').onclick=e=>{const b=e.target.closest('.more');if(b)openQM(b)};
 $('#dprev').onclick=()=>{dPage=Math.max(0,dPage-1);drawDash()};$('#dnext').onclick=()=>{dPage++;drawDash()};
-$('#dexp').onclick=()=>{const s=S.settings;saveFile('roster-'+dkey(Date.now())+'.csv',csvT([['DC Code','DC Description','User ID','Name','Role','Shift','Status','Time In','Time Out','Late (min)'],...roster().map(x=>[s.dcCode,s.dcDesc,x.e.id,x.e.name,x.e.role||'',x.e.shift||'',x.st,x.r?tkey(x.r.p['Time In']):'',x.r&&x.r.p['Time Out']?tkey(x.r.p['Time Out']):'',x.r?x.r.late:''])]),1)}}
+$('#dexp').onclick=()=>{const s=S.settings;saveFile('roster-'+dkey(Date.now())+'.csv',csvT([['DC Code','DC Description','User ID','Name','Role','Shift','Shift Time','Status','Time In','Time Out','Late (min)','Over Break (min)','Over Snack (min)','Tag'],...roster().map(x=>[s.dcCode,s.dcDesc,x.e.id,x.e.name,x.e.role||'',shiftInfo(x.e).name,shiftInfo(x.e).time24,x.st,x.r?tkey(x.r.p['Time In']):'',x.r&&x.r.p['Time Out']?tkey(x.r.p['Time Out']):'',x.r?x.r.late:'',x.r?x.r.ovB:'',x.r?x.r.ovS:'',x.st==='Not In'?tagOf(x.e.id):''])]),1)}}
 decorate();drawDash()}
 function fitPG(){const sc=document.querySelector('#v-dash .sc');if(!sc||!sc.clientHeight||matchMedia('(max-width:820px)').matches){PG=10;return}const tr=sc.querySelector('tbody tr:not(:has(.emp))'),rh=tr&&tr.offsetHeight>30?tr.offsetHeight:57,th=sc.querySelector('thead')?sc.querySelector('thead').offsetHeight:38;PG=Math.max(3,Math.floor((sc.clientHeight-th)/rh))}
+const tagN=(R,t)=>R.filter(x=>x.st==='Not In'&&tagOf(x.e.id)===t).length;
 function drawDash(){fitPG();const R=roster(),n=k=>R.filter(x=>x.st===k).length,total=R.length,present=total-n('Not In'),
-late=R.filter(x=>x.r&&x.r.late>0),avg=late.length?Math.round(late.reduce((a,x)=>a+x.r.late,0)/late.length):0,
+late=R.filter(x=>x.r&&x.r.late>0),avg=late.length?Math.round(late.reduce((a,x)=>a+x.r.late,0)/late.length):0,pr=R.filter(x=>x.st!=='Not In'&&x.r),expd=total-R.filter(x=>x.st==='Not In'&&['On Leave','Rest Day'].includes(tagOf(x.e.id))).length,pct=(a,b)=>b?Math.round(a/b*100):null,col=v=>v===null?'var(--mut)':v>=95?'var(--ok)':v>=80?'var(--warn)':'var(--bad)',accs=[['Attendance',pct(Math.min(present,expd),expd),present+' of '+expd+' expected in','Employees in today out of those expected (leave and rest days excluded)'],['On time',pct(pr.filter(x=>!(x.r.late>0)).length,pr.length),pr.filter(x=>!(x.r.late>0)).length+' of '+pr.length+' present','Present employees who punched in on time'],['Breaks',pct(pr.filter(x=>!(x.r.ovB>0)).length,pr.length),pr.filter(x=>!(x.r.ovB>0)).length+' of '+pr.length+' present','Present employees within their break allowance'],['Snacks',pct(pr.filter(x=>!(x.r.ovS>0)).length,pr.length),pr.filter(x=>!(x.r.ovS>0)).length+' of '+pr.length+' present','Present employees within their snack allowance']],
 segs=[['Working','Working','w'],['On Break','On break','b'],['On Snack','On snack','s'],['Timed Out','Timed out','t'],['Not In','Not in','n']],
 dl=new Date().toLocaleDateString([],{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-$('#dsum').innerHTML=`<div class="dateline">${ico('calendar')}${esc(dl)}</div><div class="sumhd"><div class="big">${present}<small>of ${total} present</small></div><div class="lt"><b>${late.length}</b><span>${ico('alarm')}${late.length?'late, avg '+avg+' min':'late today'}</span></div></div><div class="bar" role="img" aria-label="Roster by status">${segs.map(([k,l,c])=>n(k)?`<i class="s-${c}" style="flex:${n(k)}"></i>`:'').join('')}</div><div class="legend">${segs.map(([k,l,c])=>`<button type="button" class="lg s-${c}${dSt===k?' on':''}" data-k="${k}" aria-pressed="${dSt===k}" title="Show ${l.toLowerCase()} employees"><span>${ico(SI[k])}${l}</span><b>${n(k)}</b></button>`).join('')}</div>`;
+$('#dsum').innerHTML=`<button type="button" class="fsb" data-m="r"></button><div class="dateline">${ico('calendar')}${esc(dl)}<b class="dclk" id="dclk">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</b></div><div class="sumhd"><div class="big">${present}<small>of ${total} present</small></div><div class="accs" role="group" aria-label="Attendance accuracy">${accs.map(([l,v,d,t])=>`<div class="acc" title="${t}"><b style="color:${col(v)}">${v===null?'\u2014':v+'%'}</b><span>${l}</span><i style="--p:${v||0}%;--k:${col(v)}"></i><em>${v===null?'no data yet':d}</em></div>`).join('')}</div><div class="lt"><b>${late.length}</b><span>${ico('alarm')}${late.length?'late, avg '+avg+' min':'late today'}</span></div></div><div class="bar" role="img" aria-label="Roster by status">${segs.map(([k,l,c])=>n(k)?`<i class="s-${c}" style="flex:${n(k)}"></i>`:'').join('')}</div><div class="legend">${segs.map(([k,l,c])=>{const b=`<button type="button" class="lg s-${c}${dSt===k?' on':''}" data-zero="${n(k)?0:1}" data-k="${k}" aria-pressed="${dSt===k}" title="Show ${l.toLowerCase()} employees"><span>${ico(SI[k])}${l}</span><b>${n(k)}</b></button>`;return k==='Not In'?`<div class="nigrp">${b}<div class="mtg" role="group" aria-label="Not in, by tag">${TAGS.map(([t,c2])=>{const m=tagN(R,t);return`<button type="button" class="mt tg-${c2}${dSt==='tag:'+t?' on':''}" data-zero="${m?0:1}" data-k="tag:${t}" aria-pressed="${dSt==='tag:'+t}" title="Show not-in employees tagged ${t}"><span>${t}</span><b>${m}</b></button>`}).join('')}</div></div>`:b}).join('')}</div>`;
 const rec=S.logs.slice(-4).reverse(),tdk=dkey(Date.now());
 $('#dlast').innerHTML=`<div class="ct">${ico('history')}Latest punches</div>${rec.map(l=>`<div class="lp"><span class="ipc ${CLS[l.type]}">${ic(l.type)}</span><div><b>${esc(emp(l.emp).name)}</b><span>${l.type}</span></div><time>${dkey(l.ts)===tdk?'':dkey(l.ts).slice(5)+' '}${tkey(l.ts)}</time></div>`).join('')||'<div class="mut">No punches yet.</div>'}`;
 const roles=[...new Set(S.emps.map(e=>e.role).filter(Boolean))].sort();if(dRole&&!roles.includes(dRole))dRole='';
 $('#dchips').innerHTML=['',...roles].map(r=>`<button class="chip${r===dRole?' on':''}" data-r="${esc(r)}">${r?esc(r):ico('users')+'All'}<em>${r?R.filter(x=>x.e.role===r).length:total}</em></button>`).join('');
-const q=dQ.trim().toLowerCase(),L=R.filter(x=>(!dRole||x.e.role===dRole)&&(!dSt||x.st===dSt)&&(!q||[x.e.id,x.e.name,x.e.role].join(' ').toLowerCase().includes(q))),pages=Math.max(1,Math.ceil(L.length/PG));dPage=Math.min(dPage,pages-1);
+const shOf=shiftOf,shifts=shiftNames();if(dShift&&!shifts.includes(dShift))dShift='';
+const dsh=$('#dsh'),sig=JSON.stringify([total,shifts.map(x=>[x,R.filter(y=>shOf(y.e)===x).length])]);
+if(dsh.dataset.sig!==sig){dsh.dataset.sig=sig;dsh.innerHTML='<option value="">All shifts ('+total+')</option>'+shifts.map(x=>`<option value="${esc(x)}">${esc(x)} (${R.filter(y=>shOf(y.e)===x).length})</option>`).join('')}
+dsh.value=dShift;
+const q=dQ.trim().toLowerCase(),L=R.filter(x=>(!dRole||x.e.role===dRole)&&(!dShift||shOf(x.e)===dShift)&&(!dSt||(dSt.startsWith('tag:')?x.st==='Not In'&&tagOf(x.e.id)===dSt.slice(4):x.st===dSt))&&(!q||[x.e.id,x.e.name,x.e.role].join(' ').toLowerCase().includes(q))),pages=Math.max(1,Math.ceil(L.length/PG));dPage=Math.min(dPage,pages-1);
 const pg=L.slice(dPage*PG,dPage*PG+PG);
-$('#dbody').innerHTML=pg.map(({e,st,r})=>`<tr><td><div class="who2">${av(e)}<div><b>${esc(e.name)}</b><span>${esc(e.id)}</span></div></div></td><td>${esc(e.role||'')||'—'}</td><td>${esc(e.shift||S.settings.shiftStart+'–'+S.settings.shiftEnd)}</td><td>${r?tkey(r.p['Time In']):'—'}</td><td>${r&&r.p['Time Out']?tkey(r.p['Time Out']):'—'}</td><td>${r&&r.late>0?`<span class="late">${r.late} min</span>`:'—'}</td><td><span class="st s-${SC[st]}">${st}</span></td><td class="act"><button type="button" class="more" data-id="${esc(e.id)}" aria-haspopup="menu" aria-label="Quick punch for ${esc(e.name)}" title="Quick punch"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></td></tr>`).join('')||`<tr><td colspan="8" class="emp">${total?'No employees match this filter.':'No employees yet. Add them in the Employees tab.'}</td></tr>`;
+$('#dbody').innerHTML=pg.map(({e,st,r})=>`<tr><td><div class="who2">${av(e)}<div><b>${esc(e.name)}</b><span>${esc(e.id)}</span></div></div></td><td>${esc(e.role||'')||'—'}</td><td>${shiftCell(e)}</td><td>${r?tkey(r.p['Time In']):'—'}</td><td>${r&&r.p['Time Out']?tkey(r.p['Time Out']):'—'}</td><td>${r&&r.late>0?`<span class="late">${r.late} min</span>`:'—'}</td><td>${r&&r.ovB>0?`<span class="late">${r.ovB} min</span>`:'—'}</td><td>${r&&r.ovS>0?`<span class="late">${r.ovS} min</span>`:'—'}</td><td><span class="st s-${SC[st]}">${st}</span>${st==='Not In'&&tagOf(e.id)?`<span class="tg tg-${TAGS.find(t=>t[0]===tagOf(e.id))[1]}">${esc(tagOf(e.id))}</span>`:''}</td><td class="act"><button type="button" class="more" data-id="${esc(e.id)}" aria-haspopup="menu" aria-label="Quick punch for ${esc(e.name)}" title="Quick punch"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></td></tr>`).join('')||`<tr><td colspan="10" class="emp">${total?'No employees match this filter.':'No employees yet. Add them in the Employees tab.'}</td></tr>`;
 $('#dcount').textContent=L.length?`Showing ${dPage*PG+1}–${dPage*PG+pg.length} of ${L.length}`:'Showing 0';
-$('#dprev').disabled=dPage<=0;$('#dnext').disabled=dPage>=pages-1}
+$('#dprev').disabled=dPage<=0;$('#dnext').disabled=dPage>=pages-1;setFsIcons()}
 setInterval(()=>{if(!$('#v-punch').hidden)rDash()},30000);
 
 /* ---- quick punch menu (ellipsis on each roster row) ---- */
@@ -412,12 +602,12 @@ let qmEl=null,qmBtn=null;
 function closeQM(){if(qmEl){qmEl.remove();qmEl=null}if(qmBtn){qmBtn.setAttribute('aria-expanded','false');qmBtn=null}}
 function openQM(btn){const id=btn.dataset.id;if(qmBtn===btn){closeQM();return}closeQM();const e=emp(id),nx=allowed(lastLog(id));
 const m=document.createElement('div');m.className='qm';m.setAttribute('role','menu');
-m.innerHTML=`<div class="qh">${esc(e.name)} · ${esc(id)}</div>`+TYPES.filter(t=>nx.includes(t)).map(t=>`<button type="button" role="menuitem" class="${CLS[t]}" data-t="${t}">${ic(t)}${t}</button>`).join('');
+m.innerHTML=`<div class="qh">${esc(e.name)} · ${esc(id)}</div>`+TYPES.filter(t=>nx.includes(t)).map(t=>`<button type="button" role="menuitem" class="${CLS[t]}" data-t="${t}">${ic(t)}${t}</button>`).join('')+(status(e)==='Not In'?`<div class="qs">Tag as</div>`+TAGS.map(([t,c])=>`<button type="button" role="menuitem" class="tg-${c}" data-tag="${t}">${t}${tagOf(id)===t?' ✓':''}</button>`).join('')+(tagOf(id)?`<button type="button" role="menuitem" class="qc" data-tag="">Clear tag</button>`:''):'');
 document.body.appendChild(m);qmEl=m;qmBtn=btn;btn.setAttribute('aria-expanded','true');
 const r=btn.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
 m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';
 m.style.top=(r.bottom+6+h>innerHeight-8?Math.max(8,r.top-6-h):r.bottom+6)+'px';
-m.onclick=async ev=>{const b=ev.target.closest('button[data-t]');if(!b)return;closeQM();await quickPunch(id,b.dataset.t)};
+m.onclick=async ev=>{const g=ev.target.closest('button[data-tag]');if(g){closeQM();await setTag(id,tagOf(id)===g.dataset.tag?'':g.dataset.tag);return}const b=ev.target.closest('button[data-t]');if(!b)return;closeQM();await quickPunch(id,b.dataset.t)};
 const f=m.querySelector('button[data-t]');if(f)f.focus()}
 async function quickPunch(id,t){const e=emp(id),ts=Date.now();
 if(!allowed(lastLog(id)).includes(t)){toast('That punch is no longer available');rDash();return}
@@ -429,24 +619,26 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&qmEl){const b=qmB
 addEventListener('resize',closeQM);
 let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(!$('#v-punch').hidden&&$('#v-dash').dataset.ready)drawDash()},150)});
 /* ---- report ---- */
-const H=['Date','User ID','Name','Department','Role','Shift','Time In','Break Out','Break In','Snack Out','Snack In','Time Out','Late (min)','Break (min)','Snack (min)','Worked (hrs)'];
-const rowArr=r=>{const e=emp(r.emp),p=r.p;return[r.date,e.id,e.name,e.dept||S.settings.dept,e.role||'',e.shift||'',tkey(p['Time In']),tkey(p['Break Out']),tkey(p['Break In']),tkey(p['Snack Out']),tkey(p['Snack In']),tkey(p['Time Out']),r.late,r.brkM,r.snkM,r.worked]};
-function repRows(){const f=$('#rf').value,t=$('#rt').value,e=$('#re').value,ro=$('#rr').value;return sessions().filter(r=>(!f||r.date>=f)&&(!t||r.date<=t)&&(!e||r.emp===e)&&(!ro||emp(r.emp).role===ro)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0)}
-function rRep(){const sel=$('#re'),v=sel.value;sel.innerHTML='<option value="">All employees</option>'+S.emps.map(e=>`<option value="${esc(e.id)}">${esc(e.name)} (${esc(e.id)})</option>`).join('');sel.value=v;const rs=$('#rr'),rv=rs.value;rs.innerHTML='<option value="">All roles</option>'+[...new Set(S.emps.map(e=>e.role).filter(Boolean))].sort().map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('');rs.value=rv;if(!$('#rf').value){$('#rf').value=dkey(Date.now()-6*864e5);$('#rt').value=dkey(Date.now())}drawRep()}
+const H=['Date','User ID','Name','Department','Role','Shift','Shift Time','Time In','Break Out','Break In','Snack Out','Snack In','Time Out','Late (min)','Break (min)','Over Break (min)','Snack (min)','Over Snack (min)','Worked (hrs)'];
+const rowArr=r=>{const e=emp(r.emp),p=r.p;return[r.date,e.id,e.name,e.dept||S.settings.dept,e.role||'',shiftInfo(e).name,shiftInfo(e).time24,tkey(p['Time In']),tkey(p['Break Out']),tkey(p['Break In']),tkey(p['Snack Out']),tkey(p['Snack In']),tkey(p['Time Out']),r.late,r.brkM,r.ovB,r.snkM,r.ovS,r.worked]};
+function repRows(){const f=$('#rf').value,t=$('#rt').value,e=$('#re').value,ro=$('#rr').value,sh=$('#rsh').value;return sessions().filter(r=>(!f||r.date>=f)&&(!t||r.date<=t)&&(!e||r.emp===e)&&(!ro||emp(r.emp).role===ro)&&(!sh||shiftOf(emp(r.emp))===sh)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0)}
+function rRep(){const sel=$('#re'),v=sel.value;sel.innerHTML='<option value="">All employees</option>'+S.emps.map(e=>`<option value="${esc(e.id)}">${esc(e.name)} (${esc(e.id)})</option>`).join('');sel.value=v;const rs=$('#rr'),rv=rs.value;rs.innerHTML='<option value="">All roles</option>'+[...new Set(S.emps.map(e=>e.role).filter(Boolean))].sort().map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('');rs.value=rv;const sh=$('#rsh'),sv=sh.value;sh.innerHTML='<option value="">All shifts</option>'+shiftNames().map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');sh.value=sv;if(!$('#rf').value){$('#rf').value=dkey(Date.now()-6*864e5);$('#rt').value=dkey(Date.now())}drawRep()}
 function drawRep(){const rows=repRows();$('#rtab').innerHTML=`<table><thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${rowArr(r).map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')||`<tr><td class="emp" colspan="${H.length}">No records for this filter.</td></tr>`}</tbody></table>`;$('#rcount').textContent=rows.length+' record(s)'}
 
-['rf','rt','re','rr'].forEach(i=>$('#'+i).onchange=drawRep);
+['rf','rt','re','rr','rsh'].forEach(i=>$('#'+i).onchange=drawRep);
 const csvT=a=>a.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
 async function saveFile(name,text,bom){if(DL){try{await DL.save({filename:name,data:(bom?'\ufeff':'')+text})}catch(e){if(!e||e.code!=='declined')toast('Could not save the file')}}else{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([(bom?'\ufeff':'')+text],{type:name.endsWith('.json')?'application/json':'text/csv'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}catch(e){toast('Could not download the file')}}}
 $('#csv').onclick=()=>{const s=S.settings;saveFile('attendance-report-'+dkey(Date.now())+'.csv',csvT([['DC Code','DC Description',...H],...repRows().map(r=>[s.dcCode,s.dcDesc,...rowArr(r)])]),1)};
-$('#raw').onclick=()=>{const s=S.settings,f=$('#rf').value,t=$('#rt').value;saveFile('attendance-punches-'+dkey(Date.now())+'.csv',csvT([['DC Code','DC Description','Date','Time','User ID','Name','Role','Shift','Punch'],...S.logs.filter(l=>(!f||dkey(l.ts)>=f)&&(!t||dkey(l.ts)<=t)).map(l=>[s.dcCode,s.dcDesc,dkey(l.ts),tkey(l.ts)+':'+pad(new Date(l.ts).getSeconds()),l.emp,emp(l.emp).name,emp(l.emp).role||'',emp(l.emp).shift||'',l.type])]),1)};
+$('#raw').onclick=()=>{const s=S.settings,f=$('#rf').value,t=$('#rt').value;saveFile('attendance-punches-'+dkey(Date.now())+'.csv',csvT([['DC Code','DC Description','Date','Time','User ID','Name','Role','Shift','Shift Time','Punch'],...S.logs.filter(l=>(!f||dkey(l.ts)>=f)&&(!t||dkey(l.ts)<=t)).map(l=>[s.dcCode,s.dcDesc,dkey(l.ts),tkey(l.ts)+':'+pad(new Date(l.ts).getSeconds()),l.emp,emp(l.emp).name,emp(l.emp).role||'',shiftInfo(emp(l.emp)).name,shiftInfo(emp(l.emp)).time24,l.type])]),1)};
 /* ---- employees / settings ---- */
-function fillRoles(){const r=new Set(['Picker','Packer','Loader','Forklift Operator','Checker','Dispatcher','Team Leader','Supervisor','Admin']),h=new Set(['Morning','Afternoon','Night','08:00-17:00']);S.emps.forEach(e=>{e.role&&r.add(e.role);e.shift&&h.add(e.shift)});const f=a=>[...a].map(x=>`<option value="${esc(x)}">`).join('');$('#roles').innerHTML=f(r);$('#shifts').innerHTML=f(h)}
-function rEmp(){fillRoles();const q=($('#esr').value||'').toLowerCase(),L=S.emps.filter(e=>!q||[e.id,e.name,e.role,e.shift,e.dept].join(' ').toLowerCase().includes(q));
-$('#etab').innerHTML=`<table><thead><tr><th>Employee</th><th>Role</th><th>Shift</th><th>Department</th><th></th></tr></thead><tbody>${L.map(e=>`<tr><td><div class="who2">${av(e)}<div><b>${esc(e.name)}</b><span>${esc(e.id)}</span></div></div></td><td>${esc(e.role||'')||'—'}</td><td>${esc(e.shift||'')||'—'}</td><td>${esc(e.dept||'')||'—'}</td><td class="act"><button class="btn g sm" data-ed="${esc(e.id)}">${ico('edit')}Edit</button> <button class="btn d sm" data-del="${esc(e.id)}">${ico('trash')}Delete</button></td></tr>`).join('')||`<tr><td class="emp" colspan="5">${S.emps.length?'No matches.':'No employees yet. Select Add employee or import a CSV in Settings.'}</td></tr>`}</tbody></table><div class="foot"><span>${S.emps.length} employee(s)</span></div>`}
+function fillRoles(){const r=new Set(['Picker','Packer','Loader','Forklift Operator','Checker','Dispatcher','Team Leader','Supervisor','Admin']);S.emps.forEach(e=>{e.role&&r.add(e.role)});const f=a=>[...a].map(x=>`<option value="${esc(x)}">`).join('');$('#roles').innerHTML=f(r)}
+function fillShiftSel(cur){const el=$('#esh'),L=sh();let h=`<option value="">Default (${esc(dflt().name)})</option>`+L.map(x=>`<option value="${esc(x.name)}">${esc(x.name)} (${rng(x)})</option>`).join('');
+const m=cur&&L.find(x=>x.name.toLowerCase()===cur.toLowerCase());if(cur&&!m)h+=`<option value="${esc(cur)}">${esc(cur)} (not in shift list)</option>`;el.innerHTML=h;el.value=m?m.name:cur}
+function rEmp(){fillRoles();const q=($('#esr').value||'').toLowerCase(),L=S.emps.filter(e=>!q||[e.id,e.name,e.role,shiftInfo(e).label,e.dept].join(' ').toLowerCase().includes(q));
+$('#etab').innerHTML=`<table><thead><tr><th>Employee</th><th>Role</th><th>Shift</th><th>Department</th><th></th></tr></thead><tbody>${L.map(e=>`<tr><td><div class="who2">${av(e)}<div><b>${esc(e.name)}</b><span>${esc(e.id)}</span></div></div></td><td>${esc(e.role||'')||'—'}</td><td>${e.shift?shiftCell(e):'<span class="mut">Default: '+esc(shiftInfo(e).name)+'</span>'}</td><td>${esc(e.dept||'')||'—'}</td><td class="act"><button class="btn g sm" data-ed="${esc(e.id)}">${ico('edit')}Edit</button> <button class="btn d sm" data-del="${esc(e.id)}">${ico('trash')}Delete</button></td></tr>`).join('')||`<tr><td class="emp" colspan="5">${S.emps.length?'No matches.':'No employees yet. Select Add employee or import a CSV in Settings.'}</td></tr>`}</tbody></table><div class="foot"><span>${S.emps.length} employee(s)</span></div>`}
 $('#esr').oninput=rEmp;
 let editId=null,ePhoto='';
-function openEmp(id){editId=id||null;const x=id?emp(id):{};$('#etitle').textContent=id?'Edit employee':'Add employee';$('#eid').value=x.id||'';$('#eid').readOnly=!!id;$('#enm').value=x.name||'';$('#erl').value=x.role||'';$('#esh').value=x.shift||'';$('#edp').value=x.dept||'';$('#eerr').textContent='';const d=$('#edel');d.hidden=!id;d.dataset.arm='';d.innerHTML=ico('trash')+'Delete';fillRoles();ePhoto=x.photo||'';paintPhoto();$('#empBox').hidden=false;$(id?'#enm':'#eid').focus()}
+function openEmp(id){editId=id||null;const x=id?emp(id):{};$('#etitle').textContent=id?'Edit employee':'Add employee';$('#eid').value=x.id||'';$('#eid').readOnly=!!id;$('#enm').value=x.name||'';$('#erl').value=x.role||'';fillShiftSel(x.shift||'');$('#edp').value=x.dept||'';$('#eerr').textContent='';const d=$('#edel');d.hidden=!id;d.dataset.arm='';d.innerHTML=ico('trash')+'Delete';fillRoles();ePhoto=x.photo||'';paintPhoto();$('#empBox').hidden=false;$(id?'#enm':'#eid').focus()}
 $('#enew').onclick=()=>openEmp();$('#ecancel').onclick=()=>$('#empBox').hidden=true;
 function paintPhoto(){$('#ephoto').innerHTML=av({id:$('#eid').value.trim()||'?',name:$('#enm').value,photo:ePhoto},'xl');$('#erm').hidden=!ePhoto;$('#eup').innerHTML=ico('camera')+(ePhoto?'Change photo':'Upload photo')}
 function toAvatar(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=()=>rej(fr.error);fr.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('bad image'));im.onload=()=>{try{const n=192,s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,n,n);x.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,n,n);res(c.toDataURL('image/jpeg',.82))}catch(e){rej(e)}};im.src=fr.result};fr.readAsDataURL(file)})}
@@ -466,6 +658,7 @@ for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='
 if(f!==''||r.length){r.push(f);rows.push(r)}return rows.filter(r=>r.some(x=>x.trim()))}
 const HM={id:['user id','userid','id','employee id','emp id','employee no','employee number','badge','badge id'],name:['name','full name','employee name','employee'],role:['role','position','job title','title'],shift:['shift','schedule'],dept:['department','dept']};
 function colIdx(h){const n=h.map(x=>x.trim().toLowerCase().replace(/[_\-.]/g,' ').replace(/\s+/g,' ')),o={};for(const k in HM)o[k]=n.findIndex(x=>HM[k].includes(x));return o}
+const normShift=v=>{const x=sh().find(y=>y.name.toLowerCase()===String(v).toLowerCase());return x?x.name:v};
 let impList=[];
 $('#imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
 const rows=parseCSV(await f.text());if(rows.length<2){toast('The file has no data rows');return}
@@ -475,26 +668,119 @@ rows.slice(1).forEach((r,i)=>{const g=k=>c[k]>=0?(r[c[k]]||'').trim():'',id=g('i
 if(!id||!nm){bad.push('Row '+(i+2)+': missing '+(!id?'User ID':'Name'));return}
 const key=id.toLowerCase();if(seen.has(key)){bad.push('Row '+(i+2)+': duplicate User ID '+id);return}seen.add(key);
 const ex=S.emps.find(x=>x.id.toLowerCase()===key),v=k=>c[k]>=0?g(k):(ex&&ex[k])||'';
-impList.push({id:ex?ex.id:id,name:nm,role:v('role'),shift:v('shift'),dept:v('dept'),...(ex&&ex.photo?{photo:ex.photo}:{})});ex?up++:nw++});
+impList.push({id:ex?ex.id:id,name:nm,role:v('role'),shift:normShift(v('shift')),dept:v('dept'),...(ex&&ex.photo?{photo:ex.photo}:{})});ex?up++:nw++});
 $('#impSum').innerHTML=`<b>${nw}</b> new · <b>${up}</b> to update · <b>${bad.length}</b> skipped`;
 $('#impErr').textContent=bad.slice(0,8).join('\n')+(bad.length>8?'\n…and '+(bad.length-8)+' more':'');$('#impOk').disabled=!impList.length;$('#impBox').hidden=false};
 $('#impNo').onclick=()=>{impList=[];$('#impBox').hidden=true};
 $('#impOk').onclick=async()=>{try{await putMany(impList)}catch(e){toast('Could not save the import on this device');return}
 impList.forEach(o=>{const i=S.emps.findIndex(x=>x.id===o.id);if(i>=0)S.emps[i]=o;else S.emps.push(o)});const n=impList.length;impList=[];$('#impBox').hidden=true;toast('Imported '+n+' employee(s)')};
-$('#tpl').onclick=()=>saveFile('employee-import-template.csv','User ID,Name,Role,Shift,Department\r\nE001,Juan Dela Cruz,Picker,08:00-17:00,Outbound\r\nE002,Maria Santos,Checker,Night,Inbound\r\n',1);
-function rSet(){const s=S.settings;$('#s1').value=s.dcCode;$('#s2').value=s.dcDesc;$('#s3').value=s.dept;$('#s4').value=s.shiftStart;$('#s5').value=s.shiftEnd;$('#s6').value=''}
+$('#tpl').onclick=()=>saveFile('employee-import-template.csv','User ID,Name,Role,Shift,Department\r\nE001,Juan Dela Cruz,Picker,Day,Outbound\r\nE002,Maria Santos,Checker,Night,Inbound\r\n',1);
+function rSet(){const s=S.settings;$('#s1').value=s.dcCode;$('#s2').value=s.dcDesc;$('#s3').value=s.dept;shDraft=s.shifts.map(x=>({...x,orig:x.name}));drawShifts(s.shifts.findIndex(x=>x.name===s.defaultShift));$('#s7').value=s.breakHrs;$('#s8').value=s.snackHrs;$('#s10').checked=s.oneEach!==false;$('#s6').value='';$('#s9').value='';$('#recSt').textContent=REC?'A recovery code is set.':'No recovery code set yet.'}
+let shDraft=[];
+function drawDefSel(v){const el=$('#s4');if(v===undefined)v=+el.value||0;v=Math.max(0,Math.min(v,shDraft.length-1));el.innerHTML=shDraft.map((x,i)=>`<option value="${i}">${esc(x.name||'(unnamed)')}</option>`).join('');el.value=v}
+function drawShifts(sel){$('#shl').innerHTML=shDraft.map((x,i)=>`<div class="row" data-i="${i}" style="margin-bottom:10px"><div style="flex:1.5"><label style="margin-top:0">Shift name</label><input class="shn" value="${esc(x.name)}" placeholder="e.g. Day" autocomplete="off"></div><div><label style="margin-top:0">Start</label><input type="time" class="shs" value="${esc(x.start)}"></div><div><label style="margin-top:0">End</label><input type="time" class="she" value="${esc(x.end)}"></div><button type="button" class="btn d sm" data-rm="${i}">Remove</button></div>`).join('');drawDefSel(sel)}
+$('#shl').addEventListener('input',e=>{const row=e.target.closest('[data-i]');if(!row)return;const x=shDraft[+row.dataset.i],c=e.target.classList;if(c.contains('shn')){x.name=e.target.value;drawDefSel()}else if(c.contains('shs'))x.start=e.target.value;else if(c.contains('she'))x.end=e.target.value});
+$('#shl').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const i=+b.dataset.rm,x=shDraft[i];if(shDraft.length<2){toast('Keep at least one shift');return}
+const n=x.orig?S.emps.filter(m=>String(m.shift||'').toLowerCase()===x.orig.toLowerCase()).length:0;if(n){toast(n+' employee(s) use “'+x.orig+'”. Move them to another shift first.');return}
+let d=+$('#s4').value;if(d>i)d--;else if(d===i)d=0;shDraft.splice(i,1);drawShifts(d)});
+$('#shadd').onclick=()=>{const d=+$('#s4').value;shDraft.push({name:'',start:'08:00',end:'17:00',orig:null});drawShifts(d);const r=$('#shl').querySelectorAll('.shn');r[r.length-1].focus()};
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pin|'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-$('#ssave').onclick=async()=>{Object.assign(S.settings,{dcCode:$('#s1').value.trim(),dcDesc:$('#s2').value.trim(),dept:$('#s3').value.trim(),shiftStart:$('#s4').value||'08:00',shiftEnd:$('#s5').value||'17:00'});const p=$('#s6').value.trim();if(p){S.pin=await sha(p);unlocked=true}await save();head();toast('Settings saved')};
+$('#ssave').onclick=async()=>{const seen=new Set();for(const x of shDraft){x.name=x.name.trim();if(!x.name||!x.start||!x.end){toast('Each shift needs a name, a start time and an end time');return}if(x.start===x.end){toast('Shift “'+x.name+'” has the same start and end time');return}const k=x.name.toLowerCase();if(seen.has(k)){toast('Two shifts are named “'+x.name+'”');return}seen.add(k)}
+if(!shDraft.length){toast('Add at least one shift');return}
+const bh=parseFloat($('#s7').value),sn=parseFloat($('#s8').value);if(!(bh>=0)||!(sn>=0)){toast('Enter the break and snack allowance in hours (0 or more)');return}
+const ren=shDraft.filter(x=>x.orig&&x.orig!==x.name),chg=[];S.emps.forEach(e=>{const r=ren.find(x=>x.orig.toLowerCase()===String(e.shift||'').toLowerCase());if(r){e.shift=r.name;chg.push(e)}});
+if(chg.length){try{await putMany(chg)}catch(x){toast('Could not save the renamed shifts on this device');return}}
+Object.assign(S.settings,{dcCode:$('#s1').value.trim(),dcDesc:$('#s2').value.trim(),dept:$('#s3').value.trim(),shifts:shDraft.map(({name,start,end})=>({name,start,end})),defaultShift:shDraft[Math.max(0,+$('#s4').value||0)].name,breakHrs:bh,snackHrs:sn,oneEach:$('#s10').checked});const p=$('#s6').value.trim();if(p){S.pin=await sha(p);unlocked=true}const rc=$('#s9').value.trim();if(rc){REC=await sha('rec:'+rc);try{await dbw('meta','put',REC,'rec')}catch(x){toast('Could not save the recovery code on this device')}}
+await save();head();rSet();toast(S.pin&&!REC?'Settings saved. Set a recovery code too, in case the PIN is forgotten.':'Settings saved')};
 $('#bk').onclick=()=>saveFile('attendance-backup-'+dkey(Date.now())+'.json',JSON.stringify(S));
 $('#rs').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(async t=>{let o;try{o=JSON.parse(t);if(!Array.isArray(o.emps)||!Array.isArray(o.logs))throw 0}catch(x){toast('Not a valid backup file');return}
-try{S=norm(o);await replaceAll(S);applyTheme();head();rSet();toast('Backup restored')}catch(x){toast('Could not restore the backup on this device')}e.target.value=''})};
+try{S=norm(o);await replaceAll(S);applyTheme();applyNav();head();rSet();toast('Backup restored')}catch(x){toast('Could not restore the backup on this device')}e.target.value=''})};
+/* ---- full window (focus) mode + always-ready Scan ID ---- */
+let FM='';
+function setFsIcons(){document.querySelectorAll('.fsb').forEach(b=>{const on=FM===b.dataset.m,nm=b.dataset.m==='p'?'Punch':'Roster',t=on?'Exit full window':'Full window: '+nm+' only';b.innerHTML=ico(on?'shrink':'expand');b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-pressed',String(on))})}
+function setFocus(m){FM=m;document.body.classList.toggle('fp',m==='p');document.body.classList.toggle('fr',m==='r');
+try{const el=document.documentElement;if(m&&!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{});if(!m&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+setFsIcons();requestAnimationFrame(()=>{if(!$('#v-punch').hidden)drawDash();keepFocus(true)})}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&FM)setFocus('')});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&FM&&!qmEl&&!document.querySelector('.modal:not([hidden])'))setFocus('')},true);
+function keepFocus(force){const u=$('#uid');if(!u||$('#v-punch').hidden||(FM==='r'&&document.body.classList.contains('pm'))||matchMedia('(pointer:coarse)').matches)return;
+if(document.querySelector('.modal:not([hidden])')||qmEl)return;const a=document.activeElement;if(a===u)return;
+if(!force&&a&&a!==document.body&&a!==document.documentElement)return;u.focus({preventScroll:true})}
+document.addEventListener('click',ev=>{const f=ev.target.closest('.fsb');if(f){setFocus(FM===f.dataset.m?'':f.dataset.m);return}
+if(ev.target.closest('input,select,textarea,.qm,.more,.modal'))return;setTimeout(()=>keepFocus(true),30)});
+document.addEventListener('change',ev=>{if(ev.target.id==='dsh')setTimeout(()=>{ev.target.blur();keepFocus(true)},0)});
+document.addEventListener('keydown',ev=>{if(ev.target.id==='dq'&&ev.key==='Enter'){ev.target.blur();keepFocus(true)}});
+addEventListener('focus',()=>setTimeout(()=>keepFocus(false),50));document.addEventListener('visibilitychange',()=>{if(!document.hidden)keepFocus(false)});
+setInterval(()=>keepFocus(false),1000);
 /* ---- pin + nav ---- */
-function gate(){if(!S.pin||unlocked)return Promise.resolve(true);return new Promise(r=>{pinRes=r;$('#pinBox').hidden=false;$('#pinIn').value='';$('#pinErr').textContent='';$('#pinIn').focus()})}
+function gate(){if(!S.pin||unlocked)return Promise.resolve(true);return new Promise(r=>{pinRes=r;$('#pinMain').hidden=false;$('#pinRec').hidden=true;$('#pinBox').hidden=false;$('#pinIn').value='';$('#pinErr').textContent='';$('#pinIn').focus()})}
 $('#pinOk').onclick=async()=>{if(await sha($('#pinIn').value)===S.pin){unlocked=true;$('#pinBox').hidden=true;pinRes(true)}else $('#pinErr').textContent='Wrong PIN'};
 $('#pinIn').onkeydown=e=>{if(e.key==='Enter')$('#pinOk').click()};$('#pinNo').onclick=()=>{$('#pinBox').hidden=true;pinRes(false)};
-async function show(v){if(v!=='punch'&&!(await gate()))return;$('#ptitle').textContent={punch:'Punch clock & today\u2019s roster',rep:'Reports',emp:'Employees',set:'Settings'}[v];document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));({punch:()=>{rDash();if(!matchMedia('(pointer:coarse)').matches)$('#uid').focus()},rep:rRep,emp:rEmp,set:rSet})[v]()}
+$('#pinFg').onclick=()=>{$('#pinMain').hidden=true;$('#pinRec').hidden=false;$('#recIn').value='';$('#recErr').textContent=REC?'':'No recovery code has been set up on this device yet.';$('#recIn').focus()};
+$('#recNo').onclick=()=>{$('#pinRec').hidden=true;$('#pinMain').hidden=false;$('#pinIn').focus()};
+$('#recIn').onkeydown=e=>{if(e.key==='Enter')$('#recOk').click()};
+$('#recOk').onclick=async()=>{const er=$('#recErr');if(!REC){er.textContent='No recovery code has been set up on this device yet.';return}
+if(Date.now()<recLock){er.textContent='Too many tries. Wait '+Math.ceil((recLock-Date.now())/1000)+' s.';return}
+if(await sha('rec:'+$('#recIn').value.trim())!==REC){recBad++;if(recBad>=5){recBad=0;recLock=Date.now()+30000;er.textContent='Too many tries. Wait 30 s.'}else er.textContent='Wrong recovery code';return}
+recBad=0;S.pin=undefined;unlocked=true;await save();$('#pinBox').hidden=true;pinRes(true);toast('PIN removed. Set a new PIN in Settings.')};
+async function show(v){if(v!=='punch'&&!(await gate()))return;if(FM)setFocus('');$('#ptitle').textContent={punch:'Punch clock & today\u2019s roster',rep:'Reports',emp:'Employees',set:'Settings'}[v];document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));({punch:()=>{rDash();if(!matchMedia('(pointer:coarse)').matches)$('#uid').focus()},rep:rRep,emp:rEmp,set:rSet})[v]()}
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};
-function head(){const s=S.settings;$('#sub').textContent=[s.dcCode,s.dcDesc,s.dept,'Shift '+s.shiftStart+'–'+s.shiftEnd].filter(Boolean).join(', ')}
-function start(){tickNow();$('#app').hidden=false;net();if(navigator.onLine)loadQR().catch(()=>{});head();show('punch');if(!S.settings.dcCode&&!S.emps.length)toast('Start in Settings and Employees to set up your DC')}
+function head(){const s=S.settings;$('#sub').textContent=[s.dcCode,s.dcDesc,s.dept,(s.shifts||[]).map(x=>x.name+' '+rng(x)).join(' · ')].filter(Boolean).join(', ')}
+function applyNav(){const c=!!S.settings.navCollapsed,b=$('#burger');document.querySelector('.shell').classList.toggle('nc',c);b.setAttribute('aria-expanded',String(!c));const t=c?'Expand menu':'Collapse menu';b.title=t;b.setAttribute('aria-label',t)}
+$('#burger').onclick=async()=>{S.settings.navCollapsed=!S.settings.navCollapsed;applyNav();await save()};
+function start(){setFsIcons();tickNow();$('#app').hidden=false;applyNav();net();if(navigator.onLine)loadQR().catch(()=>{});head();show('punch');if(!S.settings.dcCode&&!S.emps.length)toast('Start in Settings and Employees to set up your DC')}
+/* ---- avatar zoom: hold the cursor over an avatar for 3 seconds ---- */
+let zEl=null,zTimer=null,zAv=null;
+function hideZoom(){clearTimeout(zTimer);zTimer=null;zAv=null;if(zEl){zEl.remove();zEl=null}}
+function showZoom(a){if(!a.isConnected||!a.matches(':hover'))return;const z=document.createElement('div');z.className='avz';z.setAttribute('aria-hidden','true');z.innerHTML=a.outerHTML;document.body.appendChild(z);zEl=z;
+const r=a.getBoundingClientRect(),w=z.offsetWidth,h=z.offsetHeight,g=10;let x=r.right+g;if(x+w>innerWidth-8)x=r.left-g-w;x=Math.max(8,x);
+z.style.left=x+'px';z.style.top=Math.max(8,Math.min(innerHeight-h-8,r.top+r.height/2-h/2))+'px';requestAnimationFrame(()=>z.classList.add('on'))}
+document.addEventListener('mouseover',e=>{if(!matchMedia('(hover:hover)').matches)return;const a=e.target.closest&&e.target.closest('.av');if(a===zAv)return;hideZoom();if(a){zAv=a;zTimer=setTimeout(()=>showZoom(a),3000)}});
+document.documentElement.addEventListener('mouseleave',hideZoom);
+addEventListener('scroll',hideZoom,true);addEventListener('resize',hideZoom);document.addEventListener('mousedown',hideZoom);document.addEventListener('keydown',hideZoom);
+setInterval(()=>{if(zEl&&zAv&&!zAv.isConnected)hideZoom()},500);
 boot();
-</script></body></html>
+</script><script>
+/* ---- floating Punch window: pop-up, drag, minimize ---- */
+(()=>{
+const B=document.body,pl=document.querySelector('#v-punch .pl'),fab=document.querySelector('#pwFab'),bar=document.querySelector('#pwbar');
+if(!pl||!fab||!bar)return;
+const isMin=()=>B.classList.contains('pm');
+function origin(){const f=fab.getBoundingClientRect(),cx=f.left+f.width/2,cy=f.top+f.height/2;
+  pl.style.setProperty('--ox',(cx-pl.offsetLeft)+'px');pl.style.setProperty('--oy',(cy-pl.offsetTop)+'px')}
+function setMin(v){if(v===isMin())return;origin();B.classList.toggle('pm',v);
+  if(v){const a=document.activeElement;if(a&&pl.contains(a))a.blur()}
+  else setTimeout(()=>{const u=document.querySelector('#uid');if(u&&!matchMedia('(pointer:coarse)').matches)u.focus({preventScroll:true})},380)}
+document.querySelector('#pwmin').onclick=()=>setMin(true);
+fab.onclick=()=>setMin(false);
+bar.addEventListener('dblclick',e=>{if(!e.target.closest('button'))setMin(true)});
+document.addEventListener('keydown',e=>{if(FM==='r'&&e.altKey&&(e.key==='p'||e.key==='P')){e.preventDefault();setMin(!isMin())}});
+/* pop up when the roster goes full screen */
+const _sf=setFocus;
+setFocus=function(m){const was=FM;
+  if(m==='r'&&was!=='r')B.classList.add('pm');
+  _sf(m);
+  if(m==='r'&&was!=='r'){void pl.offsetWidth;origin();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(FM==='r')setMin(false)}))}
+  else if(m!=='r')B.classList.remove('pm')};
+/* drag by the title bar */
+let dr=null;
+function clampPos(l,t){return[Math.min(Math.max(8,l),innerWidth-pl.offsetWidth-8),Math.min(Math.max(8,t),innerHeight-60)]}
+bar.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button>0)return;const r=pl.getBoundingClientRect();
+  dr={dx:e.clientX-r.left,dy:e.clientY-r.top};bar.setPointerCapture(e.pointerId);
+  pl.style.transition='none'});
+bar.addEventListener('pointermove',e=>{if(!dr)return;const[l,t]=clampPos(e.clientX-dr.dx,e.clientY-dr.dy);
+  pl.style.left=l+'px';pl.style.top=t+'px';pl.style.right='auto';pl.style.bottom='auto'});
+const end=e=>{if(!dr)return;dr=null;pl.style.transition='';try{bar.releasePointerCapture(e.pointerId)}catch(x){}};
+bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
+addEventListener('resize',()=>{if(pl.style.left){const[l,t]=clampPos(parseFloat(pl.style.left),parseFloat(pl.style.top));pl.style.left=l+'px';pl.style.top=t+'px'}});
+/* live time in the title bar */
+const tm=document.querySelector('#pwtime'),clk=document.querySelector('#clk');
+setInterval(()=>{if(tm&&clk)tm.textContent=clk.textContent},500);
+})();
+</script>
+<script>
+/* subtle 3D tilt on status cards */
+document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.rr .legend .lg');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*10).toFixed(1)+'deg');c.style.setProperty('--rx',(-y*10).toFixed(1)+'deg')});
+document.addEventListener('mouseout',e=>{const c=e.target.closest&&e.target.closest('.rr .legend .lg');if(c){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
+</script>
+</body></html>
