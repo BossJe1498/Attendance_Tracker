@@ -30,6 +30,9 @@ nav#tabs button:hover{background:var(--panel2);color:var(--tx)}
 nav#tabs button.on{background:var(--panel2);color:var(--tx);box-shadow:inset 3px 0 0 var(--pri)}
 nav#tabs button.on svg{color:var(--pri)}
 .wrap{min-width:0}
+.cr{flex:none;text-align:center;font-size:12px;color:var(--mut);padding:8px 24px;border-top:1px solid var(--bd)}
+body.fp .cr{display:none}
+@media (max-width:820px){.cr{margin-bottom:calc(62px + env(safe-area-inset-bottom,0px))}}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:24px 28px 4px}
 .top h1{margin:0;font-size:25px;letter-spacing:-.02em;line-height:1.2}
 #sub{color:var(--mut);font-size:13px;margin-top:3px;overflow-wrap:anywhere}
@@ -414,7 +417,7 @@ body.fr.pm #pwFab:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba
 <div class="card"><b id="tImp">Import employees (CSV)</b><p class="mut" style="font-size:13px;margin:6px 0 12px">Columns: User ID, Name, Role, Shift (a shift name like Day or Night), Department. Existing User IDs are updated, new ones are added. Nobody is deleted.</p><div class="row"><div><input type="file" id="imp" accept=".csv,.txt,text/csv"></div><button class="btn g" id="tpl">Download template</button></div></div>
 <div class="card"><b id="tBk">Backup</b><div class="row" style="margin-top:12px"><button class="btn g" id="bk">Download backup</button><div><input type="file" id="rs" accept=".json"></div></div></div>
 </div></div></section>
-</main></div></div></div>
+</main><footer class="cr">© 2026 Boss Je code</footer></div></div></div>
 
 <div class="modal" id="scanBox" hidden><div class="card"><div id="reader"></div><div class="err" id="scanErr"></div><button class="btn g wide" id="scanX" style="margin-top:8px">Cancel</button></div></div>
 <div class="modal" id="pinBox" hidden><div class="card"><div id="pinMain"><b>Admin PIN</b><input id="pinIn" type="password" inputmode="numeric" aria-label="Admin PIN" style="margin:12px 0"><div class="err" id="pinErr"></div><div class="row"><button class="btn" id="pinOk">Unlock</button><button class="btn g" id="pinNo">Cancel</button></div><button type="button" class="btn g sm" id="pinFg" style="margin-top:12px">Forgot PIN?</button></div>
