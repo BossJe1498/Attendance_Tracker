@@ -67,6 +67,14 @@ tbody tr:last-child td{border-bottom:0}
 tbody tr:hover td{background:rgba(255,255,255,.025)}
 td.emp{color:var(--mut);padding:26px 16px;text-align:center}
 td.act{text-align:right}
+th.ha,td.ha{width:104px;min-width:104px;padding:0 6px}
+.hb{display:flex;gap:2px;justify-content:center;opacity:0}
+tr:hover .hb,.hb:focus-within{opacity:1}
+.hb button{width:30px;height:30px;padding:0;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:var(--mut);cursor:pointer}
+.hb button svg{width:17px;height:17px}
+.hb button:hover,.hb button:focus-visible{background:rgba(127,140,160,.2);color:inherit}
+.hb button[data-a=del]:hover{color:#ff6b6b}
+@media(hover:none){.hb{opacity:1}}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--bd)}
 .tl{display:flex;gap:10px;align-items:center}.tl input,.tools>input{width:230px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--bd);color:var(--mut);font-size:13px}
@@ -373,6 +381,9 @@ body.fr.pm #pwFab:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba
 #pwFab svg{width:19px;height:19px}
 #pwFab .pwdot{background:var(--ink);box-shadow:none;width:7px;height:7px;opacity:.7}
 @keyframes pwpulse{50%{opacity:.45;transform:scale(.8)}}
+body.fr #pwFab{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+body.fr.pm #pwFab.idle{opacity:.55}
+body.fr.pm #pwFab.dragging{cursor:grabbing;opacity:1;transform:scale(1.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 0 color-mix(in srgb,var(--pri) 50%,#000),0 22px 34px -6px rgba(0,0,0,.45)}
 @media (prefers-reduced-motion:reduce){body.fr .pl,body.fr #pwFab,.pwdot{transition:none!important;animation:none!important}}
 </style></head><body>
 <div id="act" hidden><div class="card"><h1>Activate this device</h1><p class="mut">This app runs on one device only. Send the Device Code below to your Admin, then paste the Activation Key you receive.</p>
@@ -431,6 +442,7 @@ body.fr.pm #pwFab:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba
 <label for="edp">Department (optional)</label><input id="edp" autocomplete="off"><div class="err" id="eerr"></div>
 <div class="row" style="margin-top:8px"><button class="btn" id="esave">Save</button><button class="btn g" id="ecancel">Cancel</button><button class="btn d" id="edel" hidden>Delete</button></div></div></div>
 <div class="modal" id="impBox" hidden><div class="card"><b>Import preview</b><div id="impSum" style="margin:10px 0"></div><div class="err" id="impErr" style="white-space:pre-wrap;max-height:140px;overflow:auto"></div><div class="row"><button class="btn" id="impOk">Import</button><button class="btn g" id="impNo">Cancel</button></div></div></div>
+<div class="modal" id="entBox" hidden><div class="card"><b id="entT">Edit entry</b><div class="mut" id="entW" style="margin:6px 0 10px"></div><div id="entF" style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px"></div><div class="err" id="entErr"></div><div class="row" style="margin-top:8px"><button class="btn" id="entOk">Save</button><button class="btn g" id="entNo">Cancel</button></div></div></div>
 <div id="toast" hidden></div>
 <button type="button" id="pwFab" aria-label="Open punch window" title="Open Punch (Alt+P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Punch<span class="pwdot"></span></button>
 <script>
@@ -544,7 +556,7 @@ function lateMin(ts,id){const i=shiftInfo(emp(id)),[h,m]=i.start.split(':').map(
 if(i.night){const[eh,em]=i.end.split(':').map(Number);if(d.getHours()*60+d.getMinutes()<eh*60+em)d.setDate(d.getDate()-1)}
 d.setHours(h,m,0,0);return Math.max(0,Math.round((ts-d.getTime())/6e4))}
 function sessions(){const by={};S.logs.slice().sort((a,b)=>a.ts-b.ts).forEach(l=>(by[l.emp]=by[l.emp]||[]).push(l));const rows=[];
-for(const id in by){let c=null;for(const l of by[id]){const t=l.type;if(t==='Time In'){c={emp:id,date:shiftDate(l.ts,id),p:{'Time In':l.ts},brk:0,snk:0};rows.push(c);continue}if(!c)continue;
+for(const id in by){let c=null;for(const l of by[id]){const t=l.type;if(t==='Time In'){c={emp:id,date:shiftDate(l.ts,id),p:{'Time In':l.ts},brk:0,snk:0,logs:[l]};rows.push(c);continue}if(!c)continue;c.logs.push(l);
 if(t.endsWith('Out')&&t!=='Time Out'){if(!c.p[t])c.p[t]=l.ts;c[t]=l.ts}else{c.p[t]=l.ts;if(t==='Break In'&&c['Break Out']){c.brk+=l.ts-c['Break Out'];c['Break Out']=0}if(t==='Snack In'&&c['Snack Out']){c.snk+=l.ts-c['Snack Out'];c['Snack Out']=0}}}}
 const LB=Math.round((+S.settings.breakHrs||0)*60),LS=Math.round((+S.settings.snackHrs||0)*60),nowT=Date.now(),open=(r,k)=>!r.p['Time Out']&&r[k]&&nowT-r[k]<16*36e5?nowT-r[k]:0;
 rows.forEach(r=>{r.late=lateMin(r.p['Time In'],r.emp);r.brkM=Math.round(r.brk/6e4);r.snkM=Math.round(r.snk/6e4);r.ovB=LB?Math.max(0,Math.round((r.brk+open(r,'Break Out'))/6e4)-LB):0;r.ovS=LS?Math.max(0,Math.round((r.snk+open(r,'Snack Out'))/6e4)-LS):0;r.worked=r.p['Time Out']?+((r.p['Time Out']-r.p['Time In']-r.brk-r.snk)/36e5).toFixed(2):''});return rows}
@@ -631,9 +643,37 @@ let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(
 /* ---- report ---- */
 const H=['Date','User ID','Name','Department','Role','Shift','Shift Time','Time In','Break Out','Break In','Snack Out','Snack In','Time Out','Late (min)','Break (min)','Over Break (min)','Snack (min)','Over Snack (min)','Worked (hrs)'];
 const rowArr=r=>{const e=emp(r.emp),p=r.p;return[r.date,e.id,e.name,e.dept||S.settings.dept,e.role||'',shiftInfo(e).name,shiftInfo(e).time24,tkey(p['Time In']),tkey(p['Break Out']),tkey(p['Break In']),tkey(p['Snack Out']),tkey(p['Snack In']),tkey(p['Time Out']),r.late,r.brkM,r.ovB,r.snkM,r.ovS,r.worked]};
-function repRows(){const f=$('#rf').value,t=$('#rt').value,e=$('#re').value,ro=$('#rr').value,sh=$('#rsh').value;return sessions().filter(r=>(!f||r.date>=f)&&(!t||r.date<=t)&&(!e||r.emp===e)&&(!ro||emp(r.emp).role===ro)&&(!sh||shiftOf(emp(r.emp))===sh)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0)}
+function repRows(){const f=$('#rf').value,t=$('#rt').value,e=$('#re').value,ro=$('#rr').value,sh=$('#rsh').value;return sessions().filter(r=>!!r.logs[0].arch===showArch&&(!f||r.date>=f)&&(!t||r.date<=t)&&(!e||r.emp===e)&&(!ro||emp(r.emp).role===ro)&&(!sh||shiftOf(emp(r.emp))===sh)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0)}
 function rRep(){const sel=$('#re'),v=sel.value;sel.innerHTML='<option value="">All employees</option>'+S.emps.map(e=>`<option value="${esc(e.id)}">${esc(e.name)} (${esc(e.id)})</option>`).join('');sel.value=v;const rs=$('#rr'),rv=rs.value;rs.innerHTML='<option value="">All roles</option>'+[...new Set(S.emps.map(e=>e.role).filter(Boolean))].sort().map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('');rs.value=rv;const sh=$('#rsh'),sv=sh.value;sh.innerHTML='<option value="">All shifts</option>'+shiftNames().map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');sh.value=sv;if(!$('#rf').value){$('#rf').value=dkey(Date.now()-6*864e5);$('#rt').value=dkey(Date.now())}drawRep()}
-function drawRep(){const rows=repRows();$('#rtab').innerHTML=`<table><thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${rowArr(r).map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')||`<tr><td class="emp" colspan="${H.length}">No records for this filter.</td></tr>`}</tbody></table>`;$('#rcount').textContent=rows.length+' record(s)'}
+let showArch=false,shown=[],ent=null;
+IX.archive='<path d="M3 5h18v4H3zM5 9v11h14V9M10 13h4"/>';
+const hb=(a,i,t,n)=>`<button type="button" data-a="${a}" data-i="${i}" title="${t}" aria-label="${t}">${ico(n)}</button>`;
+function drawRep(){shown=repRows();const cut=(c,x)=>[...c.slice(0,3),x,...c.slice(3)].join('');
+$('#rtab').innerHTML=`<table><thead><tr>${cut(H.map(h=>`<th>${h}</th>`),'<th class="ha"><span class="sr">Actions</span></th>')}</tr></thead><tbody>${shown.map((r,i)=>`<tr>${cut(rowArr(r).map(c=>`<td>${esc(c)}</td>`),`<td class="ha"><div class="hb">${hb('edit',i,'Edit','edit')}${hb('arc',i,showArch?'Restore':'Archive',showArch?'history':'archive')}${hb('del',i,'Delete','trash')}</div></td>`)}</tr>`).join('')||`<tr><td class="emp" colspan="${H.length+1}">${showArch?'No archived records':'No records'} for this filter.</td></tr>`}</tbody></table>`;$('#rcount').textContent=shown.length+(showArch?' archived':'')+' record(s)'}
+$('#raw').insertAdjacentHTML('afterend','<label style="display:inline-flex;align-items:center;gap:6px;margin-left:12px;cursor:pointer"><input type="checkbox" id="rarc" style="width:auto;margin:0">Show archived</label>');
+$('#rarc').onchange=e=>{showArch=e.target.checked;drawRep()};
+async function commit(next,msg){const old=S.logs;try{await new Promise((res,rej)=>{if(!DB)return rej();const t=DB.transaction('logs','readwrite'),L=t.objectStore('logs');L.clear();next.forEach(({seq,...l})=>L.add(l));t.oncomplete=res;t.onerror=t.onabort=rej});S.logs=next.sort((a,b)=>a.ts-b.ts);toast(msg)}catch(e){S.logs=old;toast('Could not save the change on this device')}drawRep();rDash();if(cur)card()}
+function openEnt(r,del){ent={r,del};const e=emp(r.emp);$('#entT').textContent=del?'Delete this entry?':'Edit entry';$('#entW').textContent=e.name+' ('+e.id+'), '+r.date+(del?'. All its punches are removed permanently.':'');
+$('#entF').innerHTML=del?'':TYPES.map((t,i)=>`<div><label for="ent${i}">${t}</label><input type="time" id="ent${i}" value="${tkey(r.p[t])}"></div>`).join('');$('#entErr').textContent='';$('#entOk').textContent=del?'Delete':'Save';$('#entOk').className='btn'+(del?' d':'');$('#entBox').hidden=false;$(del?'#entNo':'#ent0').focus()}
+function saveEnt(){const{r,del}=ent,mine=new Set(r.logs),rest=S.logs.filter(l=>!mine.has(l)),done=()=>$('#entBox').hidden=true,bad=m=>$('#entErr').textContent=m;
+if(del){done();return commit(rest,'Entry deleted')}
+const i=shiftInfo(emp(r.emp)),[y,m,d]=r.date.split('-').map(Number),n={},v=TYPES.map((t,k)=>$('#ent'+k).value);
+if(!v[0])return bad('Time In is required.');
+for(let k=0;k<6;k++){const t=TYPES[k];if(!v[k])continue;if(v[k]===tkey(r.p[t])){n[t]=r.p[t];continue}
+const[h,mm]=v[k].split(':').map(Number);let x=new Date(y,m-1,d,h,mm);
+if(k===0){if(i.night&&v[0]<i.end)x.setDate(x.getDate()+1)}else if(v[k]<v[0])x.setDate(x.getDate()+1);
+n[t]=Math.max(x.getTime(),n['Time In']||0)}
+for(const[o,b]of[['Break Out','Break In'],['Snack Out','Snack In']])if(n[b]&&(!n[o]||n[b]<n[o]))return bad(b+' needs an earlier '+o+'.');
+const all=Object.values(n);if(n['Time Out']&&all.some(x=>x>n['Time Out']))return bad('Time Out must be the latest time.');
+if(all.some(x=>x>Date.now()))return bad('Times cannot be in the future.');
+const lo=n['Time In'],hi=Math.max(...all);if(rest.some(l=>l.emp===r.emp&&l.ts>=lo&&l.ts<=hi))return bad('These times overlap another entry for this employee.');
+let logs=r.logs.slice();TYPES.forEach(t=>{const same=logs.filter(l=>l.type===t),one=t.endsWith('Out')&&t!=='Time Out'?same[0]:same[same.length-1];
+if(!n[t])logs=logs.filter(l=>l.type!==t);else if(!one)logs.push({emp:r.emp,type:t,ts:n[t],arch:r.logs[0].arch});else if(one.ts!==n[t])logs[logs.indexOf(one)]={...one,ts:n[t]}});
+done();commit([...rest,...logs],'Entry updated')}
+$('#entOk').onclick=saveEnt;$('#entNo').onclick=()=>$('#entBox').hidden=true;
+$('#rtab').addEventListener('click',ev=>{const b=ev.target.closest('.hb button');if(!b)return;const r=shown[b.dataset.i],a=b.dataset.a;
+if(a!=='arc')return openEnt(r,a==='del');
+const mine=new Set(r.logs);commit(S.logs.map(l=>mine.has(l)?{...l,arch:showArch?0:1}:l),showArch?'Entry restored':'Entry archived')});
 
 ['rf','rt','re','rr','rsh'].forEach(i=>$('#'+i).onchange=drawRep);
 const csvT=a=>a.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
@@ -762,7 +802,7 @@ function setMin(v){if(v===isMin())return;origin();B.classList.toggle('pm',v);
   if(v){const a=document.activeElement;if(a&&pl.contains(a))a.blur()}
   else setTimeout(()=>{const u=document.querySelector('#uid');if(u&&!matchMedia('(pointer:coarse)').matches)u.focus({preventScroll:true})},380)}
 document.querySelector('#pwmin').onclick=()=>setMin(true);
-fab.onclick=()=>setMin(false);
+fab.onclick=()=>{if(window._fabDrag){window._fabDrag=false;return}setMin(false)};
 bar.addEventListener('dblclick',e=>{if(!e.target.closest('button'))setMin(true)});
 document.addEventListener('keydown',e=>{if(FM==='r'&&e.altKey&&(e.key==='p'||e.key==='P')){e.preventDefault();setMin(!isMin())}});
 /* pop up when the roster goes full screen */
@@ -786,6 +826,36 @@ addEventListener('resize',()=>{if(pl.style.left){const[l,t]=clampPos(parseFloat(
 /* live time in the title bar */
 const tm=document.querySelector('#pwtime'),clk=document.querySelector('#clk');
 setInterval(()=>{if(tm&&clk)tm.textContent=clk.textContent},500);
+})();
+</script>
+<script>
+/* minimized Punch button: drag anywhere, snaps to the nearest side edge like AssistiveTouch */
+(()=>{const fab=document.querySelector('#pwFab');if(!fab)return;
+const M=10,KEY='pwFabPos';let st=null,pos=null,idle;
+try{pos=JSON.parse(localStorage.getItem(KEY)||'null')}catch(x){}
+const clampY=y=>Math.min(Math.max(M,y),innerHeight-fab.offsetHeight-M);
+function place(side,y,anim){fab.style.transition=anim?'left .3s cubic-bezier(.2,.9,.3,1.15),top .2s ease,transform .3s,opacity .18s,box-shadow .12s':'';
+  fab.style.right='auto';fab.style.bottom='auto';
+  fab.style.left=(side==='l'?M:innerWidth-fab.offsetWidth-M)+'px';fab.style.top=clampY(y)+'px'}
+function apply(){if(pos&&fab.offsetWidth)place(pos.side,pos.fy*innerHeight,false)}
+function wake(){fab.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{if(!st)fab.classList.add('idle')},3000)}
+fab.addEventListener('pointerenter',wake);
+fab.addEventListener('pointerdown',e=>{if(e.button>0)return;const r=fab.getBoundingClientRect();
+  st={x:e.clientX,y:e.clientY,l:r.left,t:r.top,drag:false};fab.setPointerCapture(e.pointerId);wake()});
+fab.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
+  if(!st.drag){if(Math.hypot(dx,dy)<6)return;st.drag=true;fab.classList.add('dragging');fab.style.transition='none'}
+  fab.style.right='auto';fab.style.bottom='auto';
+  fab.style.left=Math.min(Math.max(M,st.l+dx),innerWidth-fab.offsetWidth-M)+'px';fab.style.top=clampY(st.t+dy)+'px'});
+const end=e=>{if(!st)return;const was=st.drag;st=null;try{fab.releasePointerCapture(e.pointerId)}catch(x){}
+  fab.classList.remove('dragging');
+  if(was){window._fabDrag=true;setTimeout(()=>{window._fabDrag=false},60);
+    const r=fab.getBoundingClientRect(),side=r.left+r.width/2<innerWidth/2?'l':'r';
+    pos={side,fy:r.top/innerHeight};place(side,r.top,true);
+    try{localStorage.setItem(KEY,JSON.stringify(pos))}catch(x){}}
+  wake()};
+fab.addEventListener('pointerup',end);fab.addEventListener('pointercancel',end);
+addEventListener('resize',apply);
+new MutationObserver(()=>{if(document.body.classList.contains('pm')){apply();wake()}}).observe(document.body,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 <script>
